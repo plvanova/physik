@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klassenarbeit Mechanik – Klasse 10A · Deutsche Schule Bratislava</title>
+<style>
+:root {
+  --bg: #fafafa;
+  --bg-card: #ffffff;
+  --text: #1f2937;
+  --text-muted: #4b5563;
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --accent-green: #059669;
+  --accent-orange: #d97706;
+  --accent-purple: #7c3aed;
+  --accent-red: #dc2626;
+  --border: #e5e7eb;
+  --code-bg: #f3f4f6;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === Top bar (mobile + desktop) === */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.hamburger {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hamburger:hover { background: rgba(255,255,255,0.1); border-radius: 6px; }
+
+.topbar-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* === Sidebar === */
+.sidebar {
+  position: fixed;
+  top: 56px;
+  left: -300px;
+  width: 280px;
+  height: calc(100vh - 56px);
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  transition: left 0.25s ease;
+  z-index: 90;
+  padding: 16px 0;
+}
+
+.sidebar.open { left: 0; box-shadow: var(--shadow-lg); }
+
+.sidebar-overlay {
+  position: fixed;
+  top: 56px; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 85;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.sidebar-overlay.show { opacity: 1; pointer-events: auto; }
+
+.sidebar nav { padding: 0 12px; }
+
+.sidebar h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.8px;
+  margin: 16px 8px 6px;
+  font-weight: 600;
+}
+
+.sidebar a {
+  display: block;
+  padding: 8px 12px;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.sidebar a:hover { background: var(--code-bg); color: var(--primary); }
+.sidebar a.chapter { font-weight: 600; color: var(--primary-dark); }
+.sidebar a.subsection { padding-left: 24px; font-size: 13px; color: var(--text-muted); }
+
+/* === Main content === */
+main {
+  padding: 80px 20px 60px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1 {
+  color: var(--primary-dark);
+  font-size: 28px;
+  margin: 32px 0 12px;
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 8px;
+}
+
+h2 {
+  color: var(--primary-dark);
+  font-size: 22px;
+  margin: 28px 0 10px;
+  padding-top: 8px;
+}
+
+h3 {
+  color: var(--text);
+  font-size: 18px;
+  margin: 22px 0 8px;
+}
+
+h4 {
+  color: var(--text);
+  font-size: 16px;
+  margin: 16px 0 6px;
+  font-weight: 600;
+}
+
+p { margin: 8px 0; }
+
+strong { color: var(--primary-dark); font-weight: 600; }
+
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin: 4px 0; }
+
+/* === Boxes === */
+.box {
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  border-left: 4px solid;
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+
+.box .box-title {
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.box-def    { border-color: var(--accent-green);  background: #ecfdf5; }
+.box-def    .box-title { color: var(--accent-green); }
+.box-formel { border-color: var(--primary);       background: #eff6ff; }
+.box-formel .box-title { color: var(--primary-dark); }
+.box-bsp    { border-color: var(--accent-purple); background: #f5f3ff; }
+.box-bsp    .box-title { color: var(--accent-purple); }
+.box-fehler { border-color: var(--accent-red);    background: #fef2f2; }
+.box-fehler .box-title { color: var(--accent-red); }
+.box-merk   { border-color: var(--accent-orange); background: #fffbeb; }
+.box-merk   .box-title { color: var(--accent-orange); }
+.box-zus    { border-color: var(--text-muted);    background: #f9fafb; }
+.box-zus    .box-title { color: var(--text-muted); }
+.box-diagramm { border-color: #0891b2; background: #ecfeff; }
+.box-diagramm .box-title { color: #0891b2; }
+
+/* === Formula === */
+.formel {
+  display: block;
+  font-family: "Cambria Math", "Latin Modern Math", Georgia, serif;
+  font-size: 18px;
+  text-align: center;
+  margin: 12px 0;
+  padding: 10px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.formel-inline {
+  font-family: "Cambria Math", "Latin Modern Math", Georgia, serif;
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+
+/* === Tables === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+th {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px;
+  text-align: left;
+  font-weight: 600;
+}
+
+td {
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+
+tr:nth-child(even) td { background: #f9fafb; }
+
+/* === SVG diagrams === */
+.svg-wrapper {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
+  text-align: center;
+}
+
+.svg-wrapper svg { max-width: 100%; height: auto; }
+
+.svg-caption {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* === Chapter intro === */
+.chapter-intro {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 16px 0 24px;
+  border-left: 4px solid var(--primary);
+}
+
+/* === Desktop layout === */
+@media (min-width: 900px) {
+  .hamburger { display: none; }
+  .sidebar {
+    left: 0;
+    width: 280px;
+  }
+  .sidebar-overlay { display: none; }
+  main {
+    margin-left: 280px;
+    max-width: 820px;
+    padding: 80px 40px 80px;
+  }
+  .topbar-title { margin-left: 280px; }
+}
+
+/* === Page navigation: only one chapter visible at a time === */
+.page { display: none; }
+.page.active { display: block; }
+
+/* === Sidebar: home link === */
+.sidebar-home {
+  display: block;
+  padding: 10px 12px;
+  margin: 0 0 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 6px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+.sidebar-home:hover { background: var(--code-bg); color: var(--primary); }
+.sidebar-home.active-page {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* === Sidebar: collapsible groups === */
+.sidebar-group { margin-bottom: 2px; }
+.sidebar-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 9px 12px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-dark);
+  cursor: pointer;
+  border-radius: 6px;
+}
+.sidebar-group-toggle:hover { background: var(--code-bg); }
+.sidebar-group-toggle .label { flex: 1; padding-right: 8px; }
+.sidebar-group-toggle .arrow {
+  font-size: 11px;
+  transition: transform 0.2s ease;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.sidebar-group.open .sidebar-group-toggle {
+  background: #eff6ff;
+}
+.sidebar-group.open .sidebar-group-toggle .arrow {
+  transform: rotate(90deg);
+}
+.sidebar-group.active-page > .sidebar-group-toggle {
+  background: var(--primary);
+  color: #fff;
+}
+.sidebar-group.active-page > .sidebar-group-toggle .arrow {
+  color: rgba(255,255,255,0.85);
+}
+.sidebar-submenu {
+  display: none;
+  padding: 4px 0 6px;
+  border-left: 2px solid var(--border);
+  margin: 0 0 4px 16px;
+}
+.sidebar-group.open .sidebar-submenu { display: block; }
+.sidebar-submenu a {
+  display: block;
+  padding: 6px 10px 6px 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 0 6px 6px 0;
+  margin: 1px 0;
+  line-height: 1.4;
+}
+.sidebar-submenu a:hover {
+  background: var(--code-bg);
+  color: var(--primary);
+}
+.sidebar-submenu a.open-chapter {
+  font-weight: 600;
+  color: var(--primary);
+}
+.sidebar-submenu a.active-anchor {
+  background: #dbeafe;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+/* === DSB Logo === */
+.sidebar-header {
+  padding: 14px 12px 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+  text-align: center;
+}
+.sidebar-header .dsb-logo-svg {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px;
+}
+.sidebar-header .school-tagline {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+.home-logo-wrapper {
+  text-align: center;
+  margin: 8px 0 28px;
+}
+.home-logo-wrapper .dsb-logo-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.home-school-line {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin: 0 0 24px;
+  letter-spacing: 0.3px;
+}
+
+/* === Print styles — for PDF export and browser printing === */
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  html { scroll-padding-top: 0; }
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
+    background: #fff;
+  }
+  .topbar, .sidebar, .sidebar-overlay, .hamburger { display: none !important; }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  /* alle Kapitel anzeigen */
+  .page { display: block !important; }
+  /* Seitenumbruch vor jedem Kapitel (außer dem ersten) */
+  .page { page-break-before: always; break-before: page; }
+  .page:first-of-type { page-break-before: auto; break-before: auto; }
+  /* nicht innerhalb wichtiger Elemente umbrechen */
+  .box, table, .svg-wrapper, .chapter-intro {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+  /* Farben/Hintergründe weiterhin drucken */
+  .box, .chapter-intro, table, th, .svg-wrapper { box-shadow: none !important; }
+  /* Übersichtsseite kompakter */
+  .home-logo-wrapper .dsb-logo-svg { max-width: 240px; }
+  /* Hyperlinks ohne URL-Aufdruck */
+  a, a:visited { color: var(--primary-dark); text-decoration: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- DSB-Logo als wiederverwendbares Symbol (einmalig definiert, mehrfach via <use> referenzierbar) -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <style>
+      .dsbc1,.dsbc2,.dsbc3,.dsbc4{fill-rule:evenodd}
+      .dsbc1{fill:#fcb036}.dsbc2{fill:#bf202f}.dsbc3{fill:#2a2728}.dsbc4{fill:#fbb034}.dsbc5{fill:#231f20}
+    </style>
+  </defs>
+  <symbol id="dsb-logo" viewBox="0 0 502.58 263.27">
+    <g>
+      <path class="dsbc4" d="M388.83,104.85c-2.6.26-5.04-.69-7.53-1.13-18.98-3.32-37.98-3.64-57.05-.86-17.15,2.5-33.47,7.6-48.96,15.37-5.94,2.98-11.66,6.34-17.17,10.05-.51.34-.95.85-1.75.86-.05-1.02.46-1.85.82-2.71,7.45-17.68,17.52-33.73,30.21-48.13,9-10.2,19.15-19.03,30.69-26.26,8.24-5.16,16.99-9.22,26.19-12.33.59-.2,1.21-.33,2.06-.56-.45.75-1.05.91-1.53,1.21-8.72,5.37-15.87,12.35-21.35,21.01-1.24,1.96-2.25,4.05-2.84,6.32-1.16,4.45-.12,7.51,3.61,10.3,2.92,2.18,6.27,3.53,9.75,4.48,10.81,2.94,21.34,6.69,31.74,10.83,7.21,2.87,14.26,6.08,20.93,10.09.74.45,1.58.77,2.14,1.48l.03-.03Z"/>
+      <path class="dsbc3" d="M168.44,60.97c-.01-5.85,4.66-8.86,9.99-6.43,5.03,2.29,8.54,8.71,7.53,13.76-.87,4.34-4.35,6.41-8.59,5.11-4.93-1.52-8.91-7.06-8.93-12.44Z"/>
+      <path class="dsbc1" d="M339.58,60.79c1.97-.07,3.81.41,5.47,1.47,2.27,1.45,3.24,4.04,2.6,6.67-.27,1.1-.75,2.11-1.39,3.03-2.89,4.14-9.18,6.42-14.06,5.1-4.99-1.35-6.78-5.91-4.02-10.29,2.27-3.61,6.79-5.98,11.41-5.98Z"/>
+      <path class="dsbc3" d="M202.32,5.73c-.38.86-.6,1.28-.76,1.72-2,5.49-3.57,11.11-4.77,16.82-2.76,13.16-4.8,26.42-5.69,39.85-.22,3.36-.82,6.68-2.09,9.82-2.14,5.3-5.76,7.3-11.42,6.34-2.37-.4-4.67-1.09-6.89-2.02-7.32-3.06-13.77-7.46-19.7-12.66-.78-.93-4.2-4.42-5.09-5.44.4,1.3,2.61,5.23,3.93,7.09.02.03.03.03.04.03,6.74,10.8,15.04,20.27,24.78,28.46,20.94,17.59,45.12,28.52,71.63,34.6,1.92.44,3.83.97,6.14.96-34.84-34.62-49.92-76.88-50.11-125.57Z"/>
+      <g>
+        <path class="dsbc2" d="M309.27,17.8c-12.86,5.57-25.24,12.04-37.05,19.6-3.5,2.24-7.04,4.43-11.01,5.78-6.23,2.12-10.29.5-13.31-5.35-.29-.57-.53-1.16-.78-1.75-1.06-2.51-1.9-5.11-2.31-7.8-1.01-6.73-1.72-12.88-.94-20.53.09-.84.23-1.69.34-2.53.44-1.74.87-3.49,1.31-5.23-.88,1.33-1.42,2.78-2.09,4.25q-1.51,3.3-3.28,8.65c-1.34,4.02-4.16,12.72-5.94,29.76-.14,1.33-.32,5.03-.34,6.37-.59,35.64,6.85,60.16,18.37,80.05.27-1.5.46-2.41.59-3.33,2.49-18.25,8.12-35.49,16.73-51.75,12.45-23.49,29.54-43.01,50.79-58.93.65-.49,1.48-.82,2.01-1.91-4.65,1.34-8.93,2.85-13.1,4.66Z"/>
+        <path class="dsbc2" d="M257.06,38.05c2.9,1.22,5.49.27,7.73-1.71,2.7-2.38,4.13-5.42,4.55-8.97.27-2.28-.01-4.47-1.12-6.5-1.36-2.49-4-3.77-6.64-3.2-1.59.34-3,1.08-4.2,2.19-2.98,2.75-4.4,6.2-4.48,10.22,0,.48-.05.96,0,1.44.34,2.83,1.33,5.36,4.14,6.55Z"/>
+      </g>
+      <path class="dsbc1" d="M388.8,104.88c.05.04.16.12.15.12-.07.11-.12.06-.12-.15,0,0-.03.03-.03.03Z"/>
+      <g>
+        <path class="dsbc5" d="M0,155.59c3.35-.51,7.34-.88,11.7-.88,7.9,0,13.53,1.83,17.26,5.31,3.79,3.48,6.01,8.41,6.01,15.3s-2.15,12.65-6.13,16.57c-3.98,3.98-10.56,6.13-18.84,6.13-3.92,0-7.21-.19-9.99-.51v-41.92ZM5.5,193.28c1.39.25,3.41.32,5.56.32,11.76,0,18.15-6.58,18.15-18.08.06-10.05-5.63-16.44-17.26-16.44-2.85,0-5,.25-6.45.57v33.64Z"/>
+        <path class="dsbc5" d="M64.18,177.66h-16.57v15.37h18.46v4.62h-23.96v-42.62h23.02v4.62h-17.52v13.47h16.57v4.55Z"/>
+        <path class="dsbc5" d="M78.73,155.02v25.23c0,9.55,4.24,13.59,9.93,13.59,6.32,0,10.37-4.17,10.37-13.59v-25.23h5.56v24.85c0,13.09-6.89,18.46-16.12,18.46-8.73,0-15.3-5-15.3-18.21v-25.1h5.56Z"/>
+        <path class="dsbc5" d="M122.23,159.7h-12.96v-4.68h31.55v4.68h-13.03v37.94h-5.56v-37.94Z"/>
+        <path class="dsbc5" d="M144.43,190.94c2.47,1.52,6.07,2.78,9.86,2.78,5.63,0,8.92-2.97,8.92-7.27,0-3.98-2.28-6.26-8.03-8.47-6.96-2.47-11.26-6.07-11.26-12.08,0-6.64,5.5-11.57,13.78-11.57,4.36,0,7.52,1.01,9.42,2.09l-1.52,4.49c-1.39-.76-4.24-2.02-8.09-2.02-5.82,0-8.03,3.48-8.03,6.39,0,3.98,2.59,5.94,8.47,8.22,7.21,2.78,10.88,6.26,10.88,12.52,0,6.58-4.87,12.27-14.92,12.27-4.11,0-8.6-1.2-10.88-2.72l1.39-4.62Z"/>
+        <path class="dsbc5" d="M206.14,196.25c-2.02,1.01-6.07,2.02-11.25,2.02-12.01,0-21.06-7.59-21.06-21.56s9.04-22.38,22.26-22.38c5.31,0,8.66,1.14,10.12,1.9l-1.33,4.49c-2.09-1.01-5.06-1.77-8.6-1.77-9.99,0-16.63,6.39-16.63,17.58,0,10.43,6.01,17.14,16.38,17.14,3.35,0,6.77-.7,8.98-1.77l1.14,4.36Z"/>
+        <path class="dsbc5" d="M218.54,155.02v17.83h20.61v-17.83h5.56v42.62h-5.56v-19.98h-20.61v19.98h-5.5v-42.62h5.5Z"/>
+        <path class="dsbc5" d="M276.33,177.66h-16.57v15.37h18.46v4.62h-23.96v-42.62h23.02v4.62h-17.52v13.47h16.57v4.55Z"/>
+        <path class="dsbc5" d="M298.02,190.94c2.47,1.52,6.07,2.78,9.86,2.78,5.63,0,8.92-2.97,8.92-7.27,0-3.98-2.28-6.26-8.03-8.47-6.96-2.47-11.26-6.07-11.26-12.08,0-6.64,5.5-11.57,13.79-11.57,4.36,0,7.52,1.01,9.42,2.09l-1.52,4.49c-1.39-.76-4.24-2.02-8.09-2.02-5.82,0-8.03,3.48-8.03,6.39,0,3.98,2.59,5.94,8.47,8.22,7.21,2.78,10.88,6.26,10.88,12.52,0,6.58-4.87,12.27-14.92,12.27-4.11,0-8.6-1.2-10.87-2.72l1.39-4.62Z"/>
+        <path class="dsbc5" d="M359.74,196.25c-2.02,1.01-6.07,2.02-11.25,2.02-12.01,0-21.06-7.59-21.06-21.56s9.04-22.38,22.26-22.38c5.31,0,8.66,1.14,10.12,1.9l-1.33,4.49c-2.09-1.01-5.06-1.77-8.6-1.77-9.99,0-16.63,6.39-16.63,17.58,0,10.43,6.01,17.14,16.38,17.14,3.35,0,6.77-.7,8.98-1.77l1.14,4.36Z"/>
+        <path class="dsbc5" d="M372.13,155.02v17.83h20.61v-17.83h5.56v42.62h-5.56v-19.98h-20.61v19.98h-5.5v-42.62h5.5Z"/>
+        <path class="dsbc5" d="M413.36,155.02v25.23c0,9.55,4.24,13.59,9.93,13.59,6.32,0,10.37-4.17,10.37-13.59v-25.23h5.56v24.85c0,13.09-6.89,18.46-16.12,18.46-8.73,0-15.3-5-15.3-18.21v-25.1h5.56Z"/>
+        <path class="dsbc5" d="M448.77,155.02h5.5v38h18.21v4.62h-23.71v-42.62Z"/>
+        <path class="dsbc5" d="M500.69,177.66h-16.57v15.37h18.46v4.62h-23.96v-42.62h23.02v4.62h-17.52v13.47h16.57v4.55Z"/>
+        <path class="dsbc5" d="M97,220.59c2.4-.51,6.2-.88,10.05-.88,5.5,0,9.04.95,11.7,3.1,2.21,1.64,3.54,4.17,3.54,7.53,0,4.11-2.72,7.71-7.21,9.36v.13c4.05,1.01,8.79,4.36,8.79,10.69,0,3.67-1.45,6.45-3.6,8.54-2.97,2.72-7.78,3.98-14.73,3.98-3.79,0-6.7-.25-8.54-.51v-41.92ZM102.5,238.04h5c5.82,0,9.23-3.04,9.23-7.15,0-5-3.79-6.95-9.36-6.95-2.53,0-3.98.19-4.87.38v13.72ZM102.5,258.47c1.08.19,2.66.25,4.62.25,5.69,0,10.94-2.09,10.94-8.28,0-5.82-5-8.22-11-8.22h-4.55v16.25Z"/>
+        <path class="dsbc5" d="M131.27,220.59c2.78-.57,6.77-.88,10.56-.88,5.88,0,9.67,1.07,12.33,3.48,2.15,1.9,3.35,4.81,3.35,8.09,0,5.63-3.54,9.36-8.03,10.88v.19c3.29,1.14,5.25,4.17,6.26,8.6,1.39,5.94,2.4,10.05,3.29,11.7h-5.69c-.7-1.2-1.64-4.87-2.85-10.18-1.26-5.88-3.54-8.09-8.54-8.28h-5.18v18.46h-5.5v-42.05ZM136.77,240h5.63c5.88,0,9.61-3.22,9.61-8.09,0-5.5-3.98-7.9-9.8-7.97-2.66,0-4.55.25-5.44.51v15.55Z"/>
+        <path class="dsbc5" d="M172.5,249.23l-4.43,13.41h-5.69l14.48-42.62h6.64l14.54,42.62h-5.88l-4.55-13.41h-15.11ZM186.47,244.93l-4.17-12.27c-.95-2.78-1.58-5.31-2.21-7.78h-.13c-.63,2.53-1.33,5.12-2.15,7.71l-4.17,12.33h12.84Z"/>
+        <path class="dsbc5" d="M207.53,224.7h-12.96v-4.68h31.55v4.68h-13.03v37.94h-5.56v-37.94Z"/>
+        <path class="dsbc5" d="M236.37,220.02v42.62h-5.5v-42.62h5.5Z"/>
+        <path class="dsbc5" d="M245.22,255.94c2.47,1.52,6.07,2.78,9.86,2.78,5.63,0,8.92-2.97,8.92-7.27,0-3.98-2.28-6.26-8.03-8.47-6.96-2.47-11.26-6.07-11.26-12.08,0-6.64,5.5-11.57,13.79-11.57,4.36,0,7.52,1.01,9.42,2.09l-1.52,4.49c-1.39-.76-4.24-2.02-8.09-2.02-5.82,0-8.03,3.48-8.03,6.39,0,3.98,2.59,5.94,8.47,8.22,7.21,2.78,10.88,6.26,10.88,12.52,0,6.58-4.87,12.27-14.92,12.27-4.11,0-8.6-1.2-10.88-2.72l1.39-4.62Z"/>
+        <path class="dsbc5" d="M277.15,220.02h5.5v38h18.21v4.62h-23.71v-42.62Z"/>
+        <path class="dsbc5" d="M313.89,249.23l-4.43,13.41h-5.69l14.48-42.62h6.64l14.54,42.62h-5.88l-4.55-13.41h-15.11ZM327.87,244.93l-4.17-12.27c-.95-2.78-1.58-5.31-2.21-7.78h-.13c-.63,2.53-1.33,5.12-2.15,7.71l-4.17,12.33h12.84Z"/>
+        <path class="dsbc5" d="M351.71,262.64l-13.91-42.62h5.94l6.64,20.99c1.83,5.75,3.42,10.94,4.55,15.94h.13c1.2-4.93,2.97-10.31,4.87-15.87l7.21-21.06h5.88l-15.24,42.62h-6.07Z"/>
+        <path class="dsbc5" d="M380.92,249.23l-4.43,13.41h-5.69l14.48-42.62h6.64l14.54,42.62h-5.88l-4.55-13.41h-15.11ZM394.9,244.93l-4.17-12.27c-.95-2.78-1.58-5.31-2.21-7.78h-.13c-.63,2.53-1.33,5.12-2.15,7.71l-4.17,12.33h12.84Z"/>
+      </g>
+    </g>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <button class="hamburger" id="hamburger" aria-label="Menü öffnen">&#9776;</button>
+  <div class="topbar-title">Klassenarbeit Mechanik – 10A</div>
+</header>
+
+<div class="sidebar-overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <svg class="dsb-logo-svg" viewBox="0 0 502.58 263.27" role="img" aria-label="Deutsche Schule Bratislava"><use href="#dsb-logo"/></svg>
+    <div class="school-tagline">Klassenarbeit Mechanik · 10A</div>
+  </div>
+  <nav id="sidebar-nav">
+    <!-- Wird zur Laufzeit von JavaScript befüllt -->
+  </nav>
+</aside>
+
+<main>
+
+<section class="page active" id="page-home" data-title="Übersicht">
+<div class="home-logo-wrapper">
+  <svg class="dsb-logo-svg" viewBox="0 0 502.58 263.27" role="img" aria-label="Deutsche Schule Bratislava"><use href="#dsb-logo"/></svg>
+</div>
+<p class="home-school-line">Deutsche Schule Bratislava · Klasse 10A</p>
+<h1 style="margin-top:0; text-align:center; border-bottom: none; padding-bottom: 0;">Klassenarbeit Mechanik</h1>
+<p style="color:var(--text-muted); font-size:15px; text-align:center;">Fokussierte Vorbereitung — Klassenarbeit am 11.05.2026</p>
+
+<h2>Themen der Klassenarbeit</h2>
+<p>Laut Vorgabe von Herr Sauer wirst du nach folgenden Kompetenzen geprüft:</p>
+<ul>
+  <li>Größen <strong>Geschwindigkeit, Impuls, kinetische Energie und Kraft</strong> erklären</li>
+  <li>Die genannten Größen aus gegebenen Werten <strong>berechnen</strong></li>
+  <li>Sachverhalte mit den Newton'schen Gesetzen erklären (<strong>Trägheits-, Bewegungs-, Wechselwirkungsgesetz</strong>)</li>
+  <li>Größen aus <strong>Diagrammen ablesen</strong> (Videoanalyse von Stößen)</li>
+  <li>Anhand von Daten nachweisen, ob <strong>Energie- oder Impulserhaltung</strong> gilt</li>
+  <li>Eigenschaften von <strong>vollkommen elastischen und vollkommen unelastischen Stößen</strong> nennen</li>
+  <li>Mit der Impulserhaltung bei <strong>unelastischen Stößen</strong> Geschwindigkeiten und Massen berechnen</li>
+  <li>Mit den Formeln (aus der Formelsammlung) <strong>elastische Stöße</strong> berechnen</li>
+  <li>Grundwissen: <strong>gleichförmige und gleichmäßig beschleunigte Bewegung</strong></li>
+</ul>
+
+<h2>Inhaltsübersicht</h2>
+
+<h3 style="color: var(--primary-dark); margin-top: 16px;">Teil A · Grundlagen</h3>
+<ul>
+  <li><strong>Kapitel 1:</strong> Kinematik (Bewegung, Geschwindigkeit, Diagramme, gleichmäßig beschleunigte Bewegung, freier Fall)</li>
+  <li><strong>Kapitel 2:</strong> Dynamik – Grundlagen (Kraft, Newton-Gesetze, resultierende Kraft, Gewichtskraft)</li>
+</ul>
+
+<h3 style="color: var(--primary-dark); margin-top: 16px;">Teil B · Vertiefung</h3>
+<ul>
+  <li><strong>Kapitel 3:</strong> Vertiefte Dynamik (Newton-Gesetze formal, Impuls)</li>
+  <li><strong>Kapitel 4:</strong> Energie und Energieerhaltung (Arbeit, kinetische und Lageenergie)</li>
+  <li><strong>Kapitel 5:</strong> Impuls und Impulserhaltung (elastische und inelastische Stöße)</li>
+</ul>
+
+<h3 style="color: var(--primary-dark); margin-top: 16px;">Anhang</h3>
+<ul>
+  <li><strong>Formelsammlung</strong> – alle prüfungsrelevanten Formeln kompakt zusammengefasst</li>
+</ul>
+
+<p style="margin-top:24px; color: var(--text-muted); font-size: 14px;">Tipp: Auf dem Smartphone öffnest du das Menü mit dem Hamburger-Symbol oben links. Auf dem Computer ist das Menü dauerhaft sichtbar.</p>
+</section>
+
+<section class="page" id="kap1" data-title="1. Kinematik" data-group="a">
+<h1>Kapitel 1: Kinematik</h1>
+
+<div class="chapter-intro">
+Die <strong>Kinematik</strong> beschäftigt sich mit der <strong>Beschreibung</strong> von Bewegungen — also wie sich ein Körper bewegt. <em>Warum</em> er sich so bewegt (Kräfte!) ist Thema der Dynamik (Kapitel 2). In der Kinematik geht es um Ort, Zeit, Geschwindigkeit und Beschleunigung.
+</div>
+
+<h2>1.1 Bewegung beschreiben — Bezugssystem, Ort, Zeit</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Bewegung</div>
+  Ein Körper ist in Bewegung, wenn sich sein <strong>Ort</strong> mit der <strong>Zeit</strong> ändert — und zwar relativ zu einem festgelegten Bezugspunkt.
+</div>
+
+<p>Ob ein Körper sich bewegt, hängt vom <strong>Bezugssystem</strong> ab. Sitzt du in einem fahrenden Zug und schaust auf deinen Fahrgast gegenüber, ist er für dich <em>in Ruhe</em>. Schaust du aus dem Fenster, bewegt er sich — relativ zur Bahnsteigkante — sehr schnell.</p>
+
+<div class="box box-bsp">
+  <div class="box-title">Beispiel: Bezugssystem</div>
+  Du sitzt im ICE bei 200 km/h. Dein Tisch bewegt sich relativ zu dir mit 0 km/h, relativ zur Schiene mit 200 km/h. Beide Aussagen sind richtig — sie bezeichnen nur unterschiedliche Bezugssysteme.
+</div>
+
+<table>
+  <tr><th>Größe</th><th>Symbol</th><th>Einheit</th><th>Bedeutung</th></tr>
+  <tr><td>Ort</td><td>x, s</td><td>m (Meter)</td><td>Position eines Körpers</td></tr>
+  <tr><td>Zeit</td><td>t</td><td>s (Sekunde)</td><td>Zeitpunkt oder Zeitspanne</td></tr>
+  <tr><td>Strecke</td><td>s</td><td>m</td><td>zurückgelegter Weg</td></tr>
+</table>
+
+<h2>1.2 Skalar oder Vektor? Strecke vs. Verschiebung</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Skalar und Vektor</div>
+  Ein <strong>Skalar</strong> ist eine Größe, die nur durch Zahlenwert und Einheit angegeben wird (z. B. Masse, Zeit, Temperatur).<br>
+  Ein <strong>Vektor</strong> hat zusätzlich eine <strong>Richtung</strong> (z. B. Geschwindigkeit, Kraft, Verschiebung). Vektoren werden durch Pfeile dargestellt.
+</div>
+
+<p>Strecke und Verschiebung werden oft verwechselt. Die <strong>Strecke</strong> ist der gesamte zurückgelegte Weg (Skalar, immer positiv). Die <strong>Verschiebung</strong> ist der Vektor von Start- zu Endpunkt — sie kann sogar Null sein, wenn man am Startpunkt zurückkommt.</p>
+
+<div class="box box-bsp">
+  <div class="box-title">Beispiel: Strecke ≠ Verschiebung</div>
+  Du läufst eine Runde um den Sportplatz (400 m). <strong>Strecke</strong> = 400 m. <strong>Verschiebung</strong> = 0 m, weil du am Startpunkt landest.
+</div>
+
+<h2>1.3 Geschwindigkeit</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Geschwindigkeit</div>
+  Die <strong>Geschwindigkeit</strong> gibt an, welche Strecke ein Körper in einer bestimmten Zeit zurücklegt. Sie ist die Änderungsrate des Ortes.
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Formel</div>
+  <span class="formel">v = Δs / Δt</span>
+  <ul>
+    <li><span class="formel-inline">v</span> – Geschwindigkeit (m/s)</li>
+    <li><span class="formel-inline">Δs</span> – zurückgelegte Strecke (m)</li>
+    <li><span class="formel-inline">Δt</span> – benötigte Zeit (s)</li>
+  </ul>
+</div>
+
+<p><strong>Einheiten:</strong> Meter pro Sekunde (m/s) ist die SI-Einheit; im Alltag begegnet uns meist Kilometer pro Stunde (km/h).</p>
+
+<div class="box box-merk">
+  <div class="box-title">Merksatz: Umrechnung</div>
+  <span class="formel">1 m/s = 3,6 km/h</span>
+  Von <strong>m/s nach km/h</strong>: ×&nbsp;3,6 — von <strong>km/h nach m/s</strong>: ÷&nbsp;3,6.<br>
+  Tempo 100 km/h ≈ 27,8 m/s.
+</div>
+
+<p>Man unterscheidet:</p>
+<ul>
+  <li><strong>Durchschnittsgeschwindigkeit</strong>: gesamte Strecke geteilt durch gesamte Zeit. Sagt nichts über Schwankungen unterwegs aus.</li>
+  <li><strong>Momentangeschwindigkeit</strong>: Geschwindigkeit zu einem bestimmten Zeitpunkt (Tachoanzeige).</li>
+</ul>
+
+<div class="box box-fehler">
+  <div class="box-title">Typischer Denkfehler</div>
+  „Wenn ich 30 min mit 100 km/h und 30 min mit 50 km/h fahre, ist die Durchschnittsgeschwindigkeit 75 km/h." — Stimmt hier <em>zufällig</em>, weil die Zeitabschnitte gleich sind. Bei <strong>gleichen Strecken</strong> stimmt das aber nicht! Dann gilt das harmonische Mittel. Faustregel: Immer Gesamtstrecke ÷ Gesamtzeit rechnen.
+</div>
+
+<h2>1.4 Gleichförmige Bewegung</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Gleichförmige Bewegung</div>
+  Eine Bewegung mit <strong>konstanter Geschwindigkeit</strong> auf einer geraden Bahn. Der Körper legt in gleichen Zeitabschnitten gleiche Strecken zurück.
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Formel</div>
+  <span class="formel">s = v · t</span>
+  <p style="font-size:14px;">(bzw. allgemein <span class="formel-inline">s(t) = s₀ + v · t</span> mit Startposition <span class="formel-inline">s₀</span>)</p>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Alltagsbeispiele</div>
+  Förderband, Rolltreppe, Auto mit aktivem Tempomat auf gerader Autobahn, Eisenbahn auf langer Geraden bei konstanter Fahrt.
+</div>
+
+<h2>1.5 Beschleunigte Bewegung</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Beschleunigung</div>
+  Eine Bewegung ist <strong>beschleunigt</strong>, wenn sich die Geschwindigkeit ändert — entweder ihr Betrag (schneller/langsamer) oder ihre Richtung (Kurve).
+</div>
+
+<p>Auch <strong>Bremsen</strong> ist eine Beschleunigung — nur eben mit negativem Vorzeichen (Verzögerung). Im Alltag wird „Beschleunigung" oft nur für „schneller werden" benutzt, in der Physik meint man jede Geschwindigkeitsänderung.</p>
+
+<div class="box box-bsp">
+  <div class="box-title">Alltagsbeispiele</div>
+  Auto, das von der Ampel anfährt; Apfel, der vom Baum fällt; Skifahrer, der einen Hang hinunter schießt; Auto, das vor einer roten Ampel bremst.
+</div>
+
+<h2>1.6 s-t-Diagramm</h2>
+
+<p>Im <strong>s-t-Diagramm</strong> wird die Ort-Koordinate (y-Achse) gegen die Zeit (x-Achse) aufgetragen. Es zeigt, wo sich der Körper zu welchem Zeitpunkt befindet.</p>
+
+<div class="svg-wrapper">
+  <svg viewBox="0 0 380 250" xmlns="http://www.w3.org/2000/svg">
+    <!-- Achsen mit Pfeilspitzen -->
+    <line x1="40" y1="20"  x2="40"  y2="200" stroke="#1f2937" stroke-width="1.5"/>
+    <line x1="40" y1="200" x2="360" y2="200" stroke="#1f2937" stroke-width="1.5"/>
+    <polygon points="40,14 36,22 44,22" fill="#1f2937"/>
+    <polygon points="366,200 358,196 358,204" fill="#1f2937"/>
+    <text x="22" y="25" font-size="12">s</text>
+    <text x="350" y="218" font-size="12">t</text>
+
+    <!-- Vertikale gestrichelte Linien bei t_1 und t_2 -->
+    <line x1="120" y1="200" x2="120" y2="40" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="220" y1="200" x2="220" y2="40" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <!-- Phase 1: Ruhe -->
+    <line x1="40" y1="180" x2="120" y2="180" stroke="#dc2626" stroke-width="2.5"/>
+    <!-- Phase 2: gleichförmig (langsamer) -->
+    <line x1="120" y1="180" x2="220" y2="140" stroke="#2563eb" stroke-width="2.5"/>
+    <!-- Phase 3: gleichförmig (schneller) -->
+    <line x1="220" y1="140" x2="350" y2="30" stroke="#059669" stroke-width="2.5"/>
+
+    <!-- Beschleunigungspunkte (Übergänge) -->
+    <circle cx="120" cy="180" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+    <circle cx="220" cy="140" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+
+    <!-- t-Achsen-Beschriftungen -->
+    <text x="111" y="220" font-size="13" font-weight="600">t₁</text>
+    <text x="211" y="220" font-size="13" font-weight="600">t₂</text>
+
+    <!-- Phasen-Beschriftungen -->
+    <text x="55"  y="172" font-size="11" fill="#dc2626">Ruhe</text>
+    <text x="130" y="155" font-size="11" fill="#2563eb">gleichförmig (v₁)</text>
+    <text x="240" y="85"  font-size="11" fill="#059669">gleichförmig (v₂ &gt; v₁)</text>
+
+    <!-- Legende -->
+    <circle cx="195" cy="20" r="5" fill="#d97706"/>
+    <text x="205" y="24" font-size="11" fill="#d97706" font-weight="600">= Beschleunigung</text>
+  </svg>
+  <div class="svg-caption">s-t-Diagramm: Ruhe → gleichförmig → gleichförmig schneller. Die orangen Punkte bei t₁ und t₂ markieren die zwei (idealisiert: momentanen) Beschleunigungen.</div>
+</div>
+
+<div class="box box-merk">
+  <div class="box-title">Was passiert bei t₁ und t₂?</div>
+  <p>Im s-t-Diagramm bedeutet jede <strong>Änderung der Steigung</strong> eine Beschleunigung — denn die Steigung ist die Geschwindigkeit. In diesem Beispiel sind die drei Phasen jeweils <strong>gleichförmige</strong> Bewegungen (Steigung konstant, ggf. = 0); nur an den <strong>Übergängen</strong> bei t₁ und t₂ wird beschleunigt:</p>
+  <ul>
+    <li><strong>Phase 1 (0 bis t₁):</strong> Ruhe — Steigung 0, also v = 0.</li>
+    <li><strong>Bei t₁:</strong> Beschleunigung von Ruhe auf v₁. Idealisiert als Knick, real ein kurzer Beschleunigungsvorgang (z. B. Auto fährt an der Ampel an).</li>
+    <li><strong>Phase 2 (t₁ bis t₂):</strong> Gleichförmige Bewegung mit Geschwindigkeit v₁ — Steigung konstant.</li>
+    <li><strong>Bei t₂:</strong> Erneute Beschleunigung von v₁ auf v₂ — die Steigung springt auf einen größeren Wert (z. B. Auto gibt mehr Gas und erreicht eine höhere Reisegeschwindigkeit).</li>
+    <li><strong>Phase 3 (nach t₂):</strong> Wieder gleichförmig, aber mit der höheren Geschwindigkeit v₂ &gt; v₁.</li>
+  </ul>
+  <p style="margin-top:8px;"><strong>Faustregel:</strong> Solange die Linie im s-t-Diagramm <em>gerade</em> ist (egal wie steil), bewegt sich der Körper gleichförmig. <em>Steigungsänderungen</em> — Knicke wie hier oder Krümmungen — sind Hinweise auf Beschleunigung.</p>
+  <p style="margin-top:8px; font-size: 13px; color: var(--text-muted);"><em>Hinweis:</em> Eine <strong>kontinuierliche</strong> Beschleunigung — wie beim freien Fall oder beim langsam beschleunigenden Auto — sieht im s-t-Diagramm nicht als Knick aus, sondern als <strong>gekrümmte Linie</strong> (Parabel). Das wird in den Abschnitten 1.10–1.12 dieses Kapitels behandelt.</p>
+</div>
+
+<table>
+  <tr><th>Linienform</th><th>Bedeutung</th></tr>
+  <tr><td>Waagerechte Linie</td><td>Körper ruht (s ändert sich nicht)</td></tr>
+  <tr><td>Gerade mit Steigung</td><td>Gleichförmige Bewegung (v = konstant)</td></tr>
+  <tr><td>Steiler = schneller</td><td>Größere Steigung → größere Geschwindigkeit</td></tr>
+  <tr><td>Gekrümmt</td><td>Beschleunigte Bewegung (v ändert sich)</td></tr>
+  <tr><td>Negative Steigung</td><td>Bewegung in Gegenrichtung</td></tr>
+</table>
+
+<div class="box box-merk">
+  <div class="box-title">Merksatz</div>
+  Im s-t-Diagramm gilt: <strong>Steigung = Geschwindigkeit</strong>.
+</div>
+
+<h2>1.7 v-t-Diagramm</h2>
+
+<p>Im <strong>v-t-Diagramm</strong> wird die Geschwindigkeit (y-Achse) gegen die Zeit (x-Achse) aufgetragen.</p>
+
+<div class="svg-wrapper">
+  <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+    <line x1="40" y1="20"  x2="40"  y2="190" stroke="#1f2937" stroke-width="1.5"/>
+    <line x1="40" y1="190" x2="340" y2="190" stroke="#1f2937" stroke-width="1.5"/>
+    <polygon points="40,14 36,22 44,22" fill="#1f2937"/>
+    <polygon points="346,190 338,186 338,194" fill="#1f2937"/>
+    <text x="22" y="25" font-size="12">v</text>
+    <text x="330" y="208" font-size="12">t</text>
+    <line x1="40" y1="100" x2="180" y2="100" stroke="#2563eb" stroke-width="2.5"/>
+    <rect x="40" y="100" width="140" height="90" fill="#2563eb" fill-opacity="0.18"/>
+    <text x="80" y="145" font-size="11" fill="#1e40af">Fläche = Strecke</text>
+    <line x1="180" y1="100" x2="320" y2="40" stroke="#059669" stroke-width="2.5"/>
+    <text x="220" y="80" font-size="11" fill="#059669">a = Steigung</text>
+  </svg>
+  <div class="svg-caption">v-t-Diagramm: Fläche unter der Kurve = zurückgelegte Strecke; Steigung = Beschleunigung</div>
+</div>
+
+<table>
+  <tr><th>Linienform</th><th>Bedeutung</th></tr>
+  <tr><td>Waagerechte Linie über 0</td><td>Gleichförmige Bewegung</td></tr>
+  <tr><td>Linie auf 0</td><td>Körper ruht</td></tr>
+  <tr><td>Ansteigende Gerade</td><td>Gleichmäßig beschleunigt</td></tr>
+  <tr><td>Abfallende Gerade</td><td>Gleichmäßig verzögert (Bremsen)</td></tr>
+</table>
+
+<div class="box box-merk">
+  <div class="box-title">Merksätze</div>
+  Im v-t-Diagramm gilt:<br>
+  • <strong>Steigung = Beschleunigung</strong><br>
+  • <strong>Fläche unter der Kurve = zurückgelegte Strecke</strong>
+</div>
+
+<div class="box box-fehler">
+  <div class="box-title">Typischer Denkfehler</div>
+  „Eine ansteigende Linie im s-t-Diagramm bedeutet Beschleunigung." — Falsch! Eine <em>gerade</em> ansteigende Linie im s-t-Diagramm ist eine <strong>gleichförmige</strong> Bewegung. Beschleunigung erkennt man im s-t-Diagramm an einer <strong>Krümmung</strong>, im v-t-Diagramm an einer <strong>Steigung</strong>.
+</div>
+
+<h2>1.8 Richtung der Bewegung</h2>
+
+<p>Die Geschwindigkeit ist ein <strong>Vektor</strong>. In eindimensionalen Bewegungen drücken wir die Richtung durch das <strong>Vorzeichen</strong> aus: positive v = vorwärts, negative v = rückwärts. Welche Richtung „vorwärts" ist, legt das gewählte Bezugssystem fest.</p>
+
+<h2>1.9 Geschwindigkeit und Beschleunigung als Änderungsraten</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definitionen</div>
+  Die <strong>Geschwindigkeit</strong> ist die Änderungsrate des Ortes:
+  <span class="formel">v = Δs / Δt</span>
+  Die <strong>Beschleunigung</strong> ist die Änderungsrate der Geschwindigkeit:
+  <span class="formel">a = Δv / Δt</span>
+  <ul>
+    <li><span class="formel-inline">a</span> – Beschleunigung (m/s²)</li>
+    <li><span class="formel-inline">Δv</span> – Geschwindigkeitsänderung (m/s)</li>
+    <li><span class="formel-inline">Δt</span> – Zeitspanne (s)</li>
+  </ul>
+</div>
+
+<p>Eine Beschleunigung von 5 m/s² bedeutet: pro Sekunde nimmt die Geschwindigkeit um 5 m/s zu (oder ab, bei negativem a).</p>
+
+<h2>1.10 Geradlinig gleichmäßig beschleunigte Bewegung</h2>
+
+<p>Konstante Beschleunigung — z. B. anfahrendes Auto bei Vollgas (näherungsweise) oder freier Fall.</p>
+
+<div class="box box-formel">
+  <div class="box-title">Formeln (Start aus Ruhe)</div>
+  <span class="formel">a = konstant</span>
+  <span class="formel">v(t) = a · t</span>
+  <span class="formel">s(t) = ½ · a · t²</span>
+  <p style="font-size:13px;">Allgemein mit Anfangsgeschwindigkeit <span class="formel-inline">v<sub>0</sub></span> und Anfangsort <span class="formel-inline">s<sub>0</sub></span>:</p>
+  <span class="formel">v(t) = v<sub>0</sub> + a · t</span>
+  <span class="formel">s(t) = s<sub>0</sub> + v<sub>0</sub> · t + ½ · a · t²</span>
+</div>
+
+<div class="box box-merk">
+  <div class="box-title">Merksatz</div>
+  Bei gleichmäßig beschleunigter Bewegung wächst die <strong>Geschwindigkeit linear</strong>, der <strong>zurückgelegte Weg quadratisch</strong> mit der Zeit.
+</div>
+
+<h2>1.11 Diagramme im Detail</h2>
+
+<div class="svg-wrapper">
+  <svg viewBox="0 0 540 200" xmlns="http://www.w3.org/2000/svg">
+    <line x1="20" y1="20"  x2="20"  y2="170" stroke="#1f2937"/>
+    <line x1="20" y1="170" x2="160" y2="170" stroke="#1f2937"/>
+    <polygon points="20,14 16,22 24,22" fill="#1f2937"/>
+    <polygon points="166,170 158,166 158,174" fill="#1f2937"/>
+    <text x="6" y="22" font-size="11">s</text>
+    <text x="153" y="185" font-size="11">t</text>
+    <path d="M 20 170 Q 90 170 160 30" stroke="#2563eb" stroke-width="2" fill="none"/>
+    <text x="60" y="60" font-size="11" fill="#2563eb">Parabel</text>
+    <line x1="200" y1="20"  x2="200" y2="170" stroke="#1f2937"/>
+    <line x1="200" y1="170" x2="340" y2="170" stroke="#1f2937"/>
+    <polygon points="200,14 196,22 204,22" fill="#1f2937"/>
+    <polygon points="346,170 338,166 338,174" fill="#1f2937"/>
+    <text x="186" y="22" font-size="11">v</text>
+    <text x="333" y="185" font-size="11">t</text>
+    <line x1="200" y1="170" x2="340" y2="40" stroke="#059669" stroke-width="2"/>
+    <text x="240" y="100" font-size="11" fill="#059669">Gerade</text>
+    <line x1="380" y1="20"  x2="380" y2="170" stroke="#1f2937"/>
+    <line x1="380" y1="170" x2="520" y2="170" stroke="#1f2937"/>
+    <polygon points="380,14 376,22 384,22" fill="#1f2937"/>
+    <polygon points="526,170 518,166 518,174" fill="#1f2937"/>
+    <text x="366" y="22" font-size="11">a</text>
+    <text x="513" y="185" font-size="11">t</text>
+    <line x1="380" y1="80" x2="520" y2="80" stroke="#dc2626" stroke-width="2"/>
+    <text x="420" y="65" font-size="11" fill="#dc2626">konstant</text>
+  </svg>
+  <div class="svg-caption">Gleichmäßig beschleunigte Bewegung in den drei Diagrammtypen</div>
+</div>
+
+<table>
+  <tr><th>Übergang</th><th>Vorgehen</th></tr>
+  <tr><td>s-t → v-t</td><td>Steigung an jedem Punkt bilden (= Geschwindigkeit)</td></tr>
+  <tr><td>v-t → s-t</td><td>Fläche unter der Kurve aufsummieren (= zurückgelegter Weg)</td></tr>
+  <tr><td>v-t → a-t</td><td>Steigung bilden (= Beschleunigung)</td></tr>
+  <tr><td>a-t → v-t</td><td>Fläche unter der Kurve aufsummieren (= Geschwindigkeitsänderung)</td></tr>
+</table>
+
+<h2>1.12 Freier Fall</h2>
+
+<p>Der <strong>freie Fall</strong> ist eine gleichmäßig beschleunigte Bewegung mit Beschleunigung <span class="formel-inline">g ≈ 9,81 m/s²</span> nach unten — vorausgesetzt, der Luftwiderstand ist vernachlässigbar (z. B. kompakte, schwere Körper über kurze Strecken; Vakuum).</p>
+
+<div class="box box-formel">
+  <div class="box-title">Formeln freier Fall (aus Ruhe)</div>
+  <span class="formel">v(t) = g · t</span>
+  <span class="formel">s(t) = ½ · g · t²</span>
+</div>
+
+<div class="box box-merk">
+  <div class="box-title">Galileis Erkenntnis</div>
+  Im Vakuum fallen <strong>alle</strong> Körper gleich schnell — unabhängig von ihrer Masse. Eine Bleikugel und eine Feder erreichen den Boden gleichzeitig (z. B. das berühmte Mond-Experiment der Apollo-15-Astronauten).
+</div>
+
+<div class="box box-fehler">
+  <div class="box-title">Typischer Denkfehler</div>
+  „Schwere Dinge fallen schneller als leichte." — Im Alltag <em>scheint</em> das so, aber das liegt am Luftwiderstand. Bleikugel und Stahlkugel fallen praktisch gleich schnell. Eine Feder fällt nur deshalb langsamer, weil der Luftwiderstand bei ihr eine größere Rolle spielt.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Zusammenfassung Kapitel 1</div>
+  Die <strong>Kinematik</strong> beschreibt Bewegungen ohne nach Ursachen zu fragen. <strong>Geschwindigkeit</strong> ist die Änderungsrate des Ortes (<span class="formel-inline">v = Δs/Δt</span>), <strong>Beschleunigung</strong> die Änderungsrate der Geschwindigkeit (<span class="formel-inline">a = Δv/Δt</span>). Bei <strong>gleichförmiger Bewegung</strong> gilt <span class="formel-inline">s = v·t</span>. Bei <strong>gleichmäßig beschleunigter Bewegung</strong> gilt <span class="formel-inline">v(t) = a·t</span> und <span class="formel-inline">s(t) = ½·a·t²</span>. Der <strong>freie Fall</strong> ist ein Spezialfall mit <span class="formel-inline">a = g</span>. Im <strong>s-t-Diagramm</strong> ist die Steigung die Geschwindigkeit (Parabel bei beschleunigter Bewegung), im <strong>v-t-Diagramm</strong> ist die Steigung die Beschleunigung und die Fläche die Strecke. Geschwindigkeit ist ein <strong>Vektor</strong> (Richtung wichtig).
+</div>
+
+
+</section>
+
+<section class="page" id="kap2" data-title="2. Dynamik – Grundlagen" data-group="a">
+<h1>Kapitel 2: Dynamik – Grundlagen</h1>
+
+<div class="chapter-intro">
+Die <strong>Dynamik</strong> fragt nach den <strong>Ursachen</strong> von Bewegungsänderungen — also nach <strong>Kräften</strong>. Wo die Kinematik nur beschreibt, wie sich ein Körper bewegt, erklärt die Dynamik <em>warum</em>. Grundlage sind die drei Newtonschen Gesetze.
+</div>
+
+<h2>2.1 Kräfte und ihre Wirkung</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Kraft</div>
+  Eine <strong>Kraft</strong> ist die Ursache für eine Bewegungsänderung (Beschleunigung, Richtungsänderung) oder eine Verformung eines Körpers. Sie wird mit dem Symbol <span class="formel-inline">F</span> bezeichnet, ihre Einheit ist das <strong>Newton (N)</strong>.
+</div>
+
+<p>Eine Kraft kann zwei Wirkungen haben:</p>
+<ul>
+  <li><strong>Bewegungsänderung</strong>: Anhalten, Anstoßen, Ablenken eines Körpers</li>
+  <li><strong>Verformung</strong>: Stauchen, Strecken, Biegen, Brechen</li>
+</ul>
+
+<div class="box box-bsp">
+  <div class="box-title">Beispiele</div>
+  Bewegungsänderung: Tennisball mit Schläger zurückspielen, Auto bremsen, Pendel anstoßen.<br>
+  Verformung: Tonkugel zerdrücken, Feder stauchen, Stoßdämpfer zusammendrücken.
+</div>
+
+<h2>2.2 Kraft als Vektor — Kraftpfeile</h2>
+
+<p>Eine Kraft hat <strong>Größe</strong>, <strong>Richtung</strong> und einen <strong>Angriffspunkt</strong>. Daher ist sie ein Vektor und wird durch einen <strong>Kraftpfeil</strong> dargestellt: Länge entspricht der Größe, Spitze zeigt in die Wirkrichtung, der Pfeilanfang sitzt am Angriffspunkt.</p>
+
+<div class="svg-wrapper">
+  <svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
+    <rect x="40" y="50" width="60" height="40" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5"/>
+    <line x1="100" y1="70" x2="180" y2="70" stroke="#dc2626" stroke-width="2.5"/>
+    <polygon points="180,70 173,66 173,74" fill="#dc2626"/>
+    <text x="125" y="60" font-size="13" fill="#dc2626">F</text>
+    <rect x="220" y="50" width="60" height="40" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5"/>
+    <line x1="280" y1="70" x2="340" y2="70" stroke="#dc2626" stroke-width="2.5"/>
+    <polygon points="340,70 333,66 333,74" fill="#dc2626"/>
+    <text x="295" y="60" font-size="13" fill="#dc2626">2F</text>
+  </svg>
+  <div class="svg-caption">Doppelte Kraft = doppelte Pfeillänge.</div>
+</div>
+
+<h2>2.3 Trägheitsprinzip (1. Newtonsches Gesetz)</h2>
+
+<div class="box box-def">
+  <div class="box-title">1. Newtonsches Gesetz – Trägheitsprinzip</div>
+  Ein Körper bleibt in Ruhe oder bewegt sich gleichförmig geradlinig weiter, solange <strong>keine resultierende Kraft</strong> auf ihn wirkt.
+</div>
+
+<p>Ein Körper „will" seinen Bewegungszustand beibehalten — diese Eigenschaft heißt <strong>Trägheit</strong>. Je größer die Masse, desto träger der Körper.</p>
+
+<div class="box box-bsp">
+  <div class="box-title">Alltagsbeispiele Trägheit</div>
+  • Beim plötzlichen Bremsen werden Insassen nach vorne geschleudert (Gurt nötig!).<br>
+  • Beim Anfahren wird man in den Sitz gedrückt — der Körper „will" in Ruhe bleiben.<br>
+  • Tischdecken-Trick: Tischdecke schnell wegziehen, das Geschirr bleibt liegen.
+</div>
+
+<h2>2.4 Aktionsprinzip (2. Newtonsches Gesetz)</h2>
+
+<div class="box box-def">
+  <div class="box-title">2. Newtonsches Gesetz</div>
+  Eine resultierende Kraft auf einen Körper bewirkt eine <strong>Beschleunigung</strong>, die in Richtung der Kraft zeigt. Es gilt:
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Formel: Aktionsprinzip</div>
+  <span class="formel">F = m · a</span>
+  <ul>
+    <li><span class="formel-inline">F</span> – resultierende Kraft (N)</li>
+    <li><span class="formel-inline">m</span> – Masse (kg)</li>
+    <li><span class="formel-inline">a</span> – Beschleunigung (m/s²)</li>
+  </ul>
+  <p style="font-size:13px;">Definition der Einheit: <strong>1 N = 1 kg · m/s²</strong> — die Kraft, die einer Masse von 1 kg eine Beschleunigung von 1 m/s² gibt.</p>
+</div>
+
+<p>Aus <span class="formel-inline">F = m · a</span> folgt: Bei gleicher Kraft beschleunigt eine kleinere Masse stärker. Bei gleicher Masse bewirkt eine größere Kraft eine größere Beschleunigung.</p>
+
+<h2>2.5 Wechselwirkungsprinzip (3. Newtonsches Gesetz)</h2>
+
+<div class="box box-def">
+  <div class="box-title">3. Newtonsches Gesetz – „actio = reactio"</div>
+  Übt ein Körper A auf einen Körper B eine Kraft aus, so übt B auf A eine <strong>gleich große, entgegengesetzt gerichtete</strong> Kraft aus. Kräfte treten immer paarweise auf.
+</div>
+
+<div class="box box-fehler">
+  <div class="box-title">SEHR häufiger Denkfehler</div>
+  „Wenn die Kräfte gleich groß sind, müssten sie sich aufheben — also dürfte sich nichts bewegen!" <strong>Falsch!</strong> Die beiden Kräfte des Wechselwirkungspaars wirken auf <strong>verschiedene Körper</strong> und können sich daher nicht aufheben. Nur Kräfte am <em>selben</em> Körper können sich aufheben (→ Kräftegleichgewicht).
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Beispiele Wechselwirkung</div>
+  • Beim Gehen drückt der Fuß den Boden nach hinten — der Boden drückt den Fuß nach vorn (das ist die Kraft, die uns bewegt!).<br>
+  • Eine Rakete stößt Verbrennungsgase nach hinten aus — die Gase üben eine Kraft auf die Rakete nach vorne aus (Schub).<br>
+  • Beim Schwimmen drückt die Hand das Wasser nach hinten — das Wasser drückt die Hand (und damit den Schwimmer) nach vorn.
+</div>
+
+<h2>2.6 Kräftegleichgewicht und resultierende Kraft</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definitionen</div>
+  Die <strong>resultierende Kraft</strong> <span class="formel-inline">F<sub>res</sub></span> ist die Vektorsumme aller Einzelkräfte auf einen Körper.<br>
+  Beim <strong>Kräftegleichgewicht</strong> ist <span class="formel-inline">F<sub>res</sub> = 0</span>. Der Körper bleibt in Ruhe oder bewegt sich gleichförmig (1. Newton).
+</div>
+
+<p>In einer Dimension addiert man Kräfte mit Vorzeichen: Kräfte in Vorwärtsrichtung positiv, in Rückwärtsrichtung negativ.</p>
+
+<div class="box box-bsp">
+  <div class="box-title">Beispiel: Buch auf Tisch</div>
+  Auf das Buch wirken zwei Kräfte: die <strong>Gewichtskraft</strong> (nach unten) und die <strong>Normalkraft</strong> des Tisches (nach oben). Beide sind gleich groß und entgegengesetzt → resultierende Kraft = 0 → Buch bleibt in Ruhe.
+</div>
+
+<h2>2.7 Masse und Gewichtskraft</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Masse vs. Gewichtskraft</div>
+  Die <strong>Masse</strong> <span class="formel-inline">m</span> ist die Materiemenge eines Körpers. Sie ist <em>ortsunabhängig</em> (auf Erde, Mond oder im All gleich). Einheit: kg.<br>
+  Die <strong>Gewichtskraft</strong> <span class="formel-inline">F<sub>G</sub></span> ist die Kraft, mit der ein Himmelskörper (z. B. die Erde) den Körper anzieht. Sie hängt vom Ort ab.
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Formel</div>
+  <span class="formel">F<sub>G</sub> = m · g</span>
+  <ul>
+    <li><span class="formel-inline">F<sub>G</sub></span> – Gewichtskraft (N)</li>
+    <li><span class="formel-inline">m</span> – Masse (kg)</li>
+    <li><span class="formel-inline">g</span> – Ortsfaktor (N/kg)</li>
+  </ul>
+</div>
+
+<p>Der <strong>Ortsfaktor</strong> auf der Erdoberfläche beträgt <span class="formel-inline">g ≈ 9,81 N/kg</span> (für viele Schulrechnungen genügt <span class="formel-inline">g ≈ 10 N/kg</span>). Auf dem Mond: ca. 1,6 N/kg, auf dem Jupiter: ca. 25 N/kg.</p>
+
+<div class="box box-fehler">
+  <div class="box-title">Typischer Denkfehler</div>
+  „Auf dem Mond wäre ich leichter, also habe ich dort weniger Masse." — <strong>Falsch!</strong> Die Masse bleibt gleich (60 kg sind 60 kg, egal wo). Nur die Gewichtskraft ist auf dem Mond kleiner, weil g kleiner ist. Eine Waage zeigt auf dem Mond weniger an, aber du bestehst aus exakt gleich viel Materie.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Zusammenfassung Kapitel 2</div>
+  <strong>Kräfte</strong> sind Vektoren und bewirken Bewegungsänderung oder Verformung. Die drei Newtonschen Gesetze bilden das Fundament: <strong>Trägheit</strong> (ohne Kraft keine Änderung), <strong>F = m·a</strong> (Kraft erzeugt Beschleunigung), <strong>actio = reactio</strong> (Kräfte paarweise auf verschiedene Körper). <strong>Masse</strong> ist ortsunabhängig, die <strong>Gewichtskraft F<sub>G</sub> = m·g</strong> hängt vom Ort ab.
+</div>
+
+
+</section>
+
+<section class="page" id="kap3" data-title="3. Vertiefte Dynamik" data-group="b">
+<h1>Kapitel 3: Vertiefte Dynamik</h1>
+
+<div class="chapter-intro">
+In der vertieften Dynamik wenden wir Newtons Prinzipien <strong>quantitativ</strong> an, lernen den Impuls als zweite Formulierung kennen und bewegen uns von idealisierten in realistische Situationen mit Reibung.
+</div>
+
+<h2>4.2 Newton-Gesetze formal</h2>
+
+<p>Die drei Newtonschen Gesetze noch einmal kompakt — jetzt mit allen Formeln:</p>
+
+<table>
+  <tr><th>Gesetz</th><th>Aussage</th><th>Formel</th></tr>
+  <tr><td>1. (Trägheit)</td><td>Ohne resultierende Kraft keine Geschwindigkeitsänderung</td><td>F<sub>res</sub> = 0 → v = konst</td></tr>
+  <tr><td>2. (Aktion)</td><td>Kraft erzeugt Beschleunigung</td><td>F = m · a = Δp/Δt</td></tr>
+  <tr><td>3. (Wechselwirkung)</td><td>Actio = Reactio</td><td>F<sub>A→B</sub> = −F<sub>B→A</sub></td></tr>
+</table>
+
+<h2>4.3 Impuls — die zweite Formulierung des 2. Newton</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Impuls</div>
+  Der <strong>Impuls</strong> eines Körpers ist das Produkt aus seiner Masse und seiner Geschwindigkeit. Er ist ein Vektor.
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Formel</div>
+  <span class="formel">p = m · v</span>
+  <ul>
+    <li><span class="formel-inline">p</span> – Impuls (kg·m/s)</li>
+    <li><span class="formel-inline">m</span> – Masse (kg)</li>
+    <li><span class="formel-inline">v</span> – Geschwindigkeit (m/s)</li>
+  </ul>
+</div>
+
+<p>Newton selbst formulierte sein 2. Gesetz nicht als <span class="formel-inline">F = m·a</span>, sondern allgemeiner über den Impuls:</p>
+
+<div class="box box-formel">
+  <div class="box-title">Allgemeines 2. Newton</div>
+  <span class="formel">F = Δp / Δt</span>
+  <p style="font-size:13px;">Bei konstanter Masse folgt daraus <span class="formel-inline">F = m · a</span>. Die Form mit Δp/Δt ist allgemeiner — sie gilt auch dann, wenn sich die Masse ändert (z. B. eine Rakete, die Treibstoff verbrennt).</p>
+</div>
+
+<div class="box box-merk">
+  <div class="box-title">Merksatz</div>
+  Eine Kraft, die eine bestimmte Zeit lang wirkt, ändert den <strong>Impuls</strong> eines Körpers. Anders gesagt: <span class="formel-inline">F · Δt = Δp</span> — das nennt man <strong>Kraftstoß</strong>.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Anwendung: Knautschzone</div>
+  Beim Aufprall ändert sich der Impuls des Autos um einen festen Betrag Δp (von hohem Tempo auf 0). Eine Knautschzone vergrößert die Zeit Δt, über die das passiert. Aus <span class="formel-inline">F = Δp/Δt</span> folgt: <strong>kleinere Kraft auf die Insassen</strong>. Genauso wirkt ein Airbag.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Zusammenfassung Kapitel 3</div>
+  Die Newton-Gesetze quantitativ: <span class="formel-inline">F = m·a</span> bzw. allgemeiner <span class="formel-inline">F = Δp/Δt</span> mit dem <strong>Impuls</strong> <span class="formel-inline">p = m·v</span>. Der Impuls ist eine zentrale Größe für die Klassenarbeit — er erlaubt es, Stöße ohne Kenntnis der Kraftverläufe zu beschreiben. <strong>Kraftstoß</strong>: <span class="formel-inline">F · Δt = Δp</span>.
+</div>
+
+
+</section>
+
+<section class="page" id="kap4" data-title="4. Energie & Energieerhaltung" data-group="b">
+<h1>Kapitel 4: Energie & Energieerhaltung</h1>
+
+<div class="chapter-intro">
+<strong>Energie</strong> ist eines der mächtigsten Konzepte der Physik. Sie kann zwischen verschiedenen Formen umgewandelt werden, geht aber niemals verloren — der <strong>Energieerhaltungssatz</strong> erlaubt es, Probleme zu lösen, bei denen die Newtonsche Mechanik versagen würde.
+</div>
+
+<h2>5.1 Mechanische Arbeit</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Mechanische Arbeit</div>
+  Mechanische <strong>Arbeit</strong> wird verrichtet, wenn eine Kraft einen Körper über eine Strecke entlang ihrer Wirkrichtung bewegt. Arbeit ist <strong>Energieübertragung</strong>.
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Formel</div>
+  <span class="formel">W = F · s</span>  (wenn F konstant und parallel zu s)
+  <ul>
+    <li><span class="formel-inline">W</span> – Arbeit (J = Joule)</li>
+    <li><span class="formel-inline">F</span> – Kraft (N)</li>
+    <li><span class="formel-inline">s</span> – Weg in Kraftrichtung (m)</li>
+  </ul>
+  <p style="font-size:13px;">Allgemein gilt für die übertragene Energie: <span class="formel-inline">ΔE = F<sub>s</sub> · Δs</span>, wobei <span class="formel-inline">F<sub>s</sub></span> die Komponente der Kraft entlang des Weges ist.</p>
+</div>
+
+<div class="box box-merk">
+  <div class="box-title">Merksatz</div>
+  <strong>1 Joule</strong> ist die Arbeit, die nötig ist, um 1 Newton über 1 Meter zu bewegen. Anschaulich: einen Apfel (≈ 100 g, ≈ 1 N) um 1 m heben.
+</div>
+
+<p>Wenn die Kraft <em>nicht</em> in Wegrichtung wirkt, geht nur ihre Komponente in Wegrichtung in die Arbeit ein. Trägt man eine Tasche mit konstanter Höhe, verrichtet man im physikalischen Sinn keine Arbeit (auch wenn man sich anstrengt).</p>
+
+<h2>5.2 Bewegungsenergie (kinetische Energie)</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Kinetische Energie</div>
+  Die <strong>Bewegungsenergie</strong> oder <strong>kinetische Energie</strong> ist die Energie, die ein Körper aufgrund seiner Bewegung besitzt.
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Formel</div>
+  <span class="formel">E<sub>kin</sub> = ½ · m · v²</span>
+  <ul>
+    <li><span class="formel-inline">E<sub>kin</sub></span> – kinetische Energie (J)</li>
+    <li><span class="formel-inline">m</span> – Masse (kg)</li>
+    <li><span class="formel-inline">v</span> – Geschwindigkeit (m/s)</li>
+  </ul>
+</div>
+
+<div class="box box-merk">
+  <div class="box-title">Wichtiger Merksatz</div>
+  <strong>Doppelte Geschwindigkeit → vierfache kinetische Energie!</strong><br>
+  Das erklärt, warum der Bremsweg quadratisch wächst (Kapitel 1.9) und warum Unfälle bei hoher Geschwindigkeit so verheerend sind.
+</div>
+
+<h2>5.3 Lageenergie (potentielle Energie)</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Lageenergie</div>
+  Die <strong>Lageenergie</strong> ist die Energie, die ein Körper aufgrund seiner Höhe im Schwerefeld besitzt — bezogen auf ein frei wählbares <strong>Nullniveau</strong>.
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Formel</div>
+  <span class="formel">E<sub>Lage</sub> = m · g · h</span>
+  <ul>
+    <li><span class="formel-inline">m</span> – Masse (kg)</li>
+    <li><span class="formel-inline">g</span> – Ortsfaktor (≈ 9,81 N/kg)</li>
+    <li><span class="formel-inline">h</span> – Höhe über dem Nullniveau (m)</li>
+  </ul>
+</div>
+
+<div class="box box-fehler">
+  <div class="box-title">Typischer Denkfehler</div>
+  „Lageenergie ist eine absolute Größe." — Falsch! Sie hängt vom gewählten <strong>Nullniveau</strong> ab. Üblicherweise wählt man Boden oder Tisch als Nullniveau. Wichtig ist nur, dass man bei einer Aufgabe ein Nullniveau festlegt und konsistent verwendet.
+</div>
+
+<h2>5.5 Energieerhaltungssatz</h2>
+
+<div class="box box-def">
+  <div class="box-title">Energieerhaltungssatz der Mechanik</div>
+  In einem <strong>abgeschlossenen System ohne Reibung</strong> bleibt die Summe aller Energieformen <strong>konstant</strong>. Energie kann weder erzeugt noch vernichtet, sondern nur <strong>umgewandelt</strong> werden.
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Formel</div>
+  <span class="formel">E<sub>kin</sub> + E<sub>Lage</sub> = konstant</span>
+  oder allgemein: <span class="formel-inline">E<sub>vorher</sub> = E<sub>nachher</sub></span>
+  <p style="font-size:13px;">Bei zwei Körpern: <span class="formel-inline">E<sub>1</sub> + E<sub>2</sub> = E<sub>1</sub>′ + E<sub>2</sub>′</span></p>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Beispiel: Pendel</div>
+  Am höchsten Punkt: Bewegung 0 → nur Lageenergie. Am tiefsten Punkt: Höhe minimal → nur kinetische Energie. Dazwischen wandeln sich beide Formen ineinander um. Ohne Reibung schwingt das Pendel ewig — die Gesamtenergie bleibt gleich.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Beispiel: Achterbahn</div>
+  Ganz oben: viel Lageenergie, wenig kinetische Energie. In den Talpunkten: viel kinetische Energie, wenig Lageenergie. Die Summe bleibt etwa konstant — abzüglich kleiner Reibungsverluste.
+</div>
+
+<h2>5.8 Zusammenhang Kraft – Arbeit – Energie</h2>
+
+<p>Diese drei Begriffe hängen eng zusammen:</p>
+<ul>
+  <li>Eine <strong>Kraft</strong>, die einen Körper über eine Strecke bewegt, verrichtet <strong>Arbeit</strong>.</li>
+  <li><strong>Arbeit</strong> bewirkt eine Änderung der <strong>Energie</strong> des Körpers.</li>
+  <li><strong>Hubarbeit</strong> erhöht die Lageenergie (W = F<sub>G</sub>·h = m·g·h).</li>
+  <li><strong>Beschleunigungsarbeit</strong> erhöht die Bewegungsenergie (W = ½ m v² bei Start aus Ruhe).</li>
+  <li><strong>Spannarbeit</strong> erhöht die Spannenergie (W = ½ D s²).</li>
+</ul>
+
+<div class="box box-merk">
+  <div class="box-title">Merksatz</div>
+  Arbeit ist immer <strong>Energieübertragung</strong> oder <strong>Energieumwandlung</strong>. Es gilt: <span class="formel-inline">W = ΔE</span>.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Zusammenfassung Kapitel 4</div>
+  <strong>Mechanische Arbeit</strong> <span class="formel-inline">W = F·s</span> ist Energieübertragung. Die zwei wichtigsten mechanischen Energieformen sind <strong>kinetische Energie</strong> <span class="formel-inline">E<sub>kin</sub> = ½·m·v²</span> und <strong>Lageenergie</strong> <span class="formel-inline">E<sub>Lage</sub> = m·g·h</span>. Der <strong>Energieerhaltungssatz</strong> sagt: in abgeschlossenen Systemen ist die Gesamtenergie konstant — vorher = nachher. Bei zwei Körpern: <span class="formel-inline">E<sub>1</sub> + E<sub>2</sub> = E<sub>1</sub>′ + E<sub>2</sub>′</span>. Kraft, Arbeit und Energie hängen eng zusammen: Kraft wirkt über Weg → Arbeit → Energieänderung.
+</div>
+
+
+</section>
+
+<section class="page" id="kap5" data-title="5. Impuls & Impulserhaltung" data-group="b">
+<h1>Kapitel 5: Impuls & Impulserhaltung</h1>
+
+<div class="chapter-intro">
+Neben dem Energieerhaltungssatz gibt es einen zweiten fundamentalen Erhaltungssatz: den <strong>Impulserhaltungssatz</strong>. Er ist besonders nützlich bei <strong>Stößen</strong> und <strong>Rückstoßvorgängen</strong>, wo Kraft- und Beschleunigungsverläufe schwer zu beschreiben sind.
+</div>
+
+<h2>6.1 Der Impulsbegriff (Wiederholung)</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition</div>
+  Der <strong>Impuls</strong> eines Körpers ist das Produkt aus Masse und Geschwindigkeit. Er ist ein <strong>Vektor</strong>.
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Formel</div>
+  <span class="formel">p = m · v</span>
+  <p style="font-size:13px;">Einheit: kg·m/s. Anschaulich: ein „Maß für die Bewegungswucht".</p>
+</div>
+
+<p>Ein Lkw bei 30 km/h hat einen viel größeren Impuls als ein Fahrrad bei 30 km/h — daher ist der Lkw schwerer aufzuhalten.</p>
+
+<h2>6.2 Impulserhaltungssatz</h2>
+
+<div class="box box-def">
+  <div class="box-title">Impulserhaltungssatz</div>
+  In einem <strong>abgeschlossenen System</strong> (keine äußeren Kräfte) bleibt der <strong>Gesamtimpuls</strong> zeitlich konstant.
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Formel</div>
+  <span class="formel">Σ p<sub>vorher</sub> = Σ p<sub>nachher</sub></span>
+  <p style="font-size:13px;">Summe aller Impulse <em>vor</em> einem Vorgang = Summe aller Impulse <em>nach</em> dem Vorgang.</p>
+</div>
+
+<p>Der Impuls ist ein Vektor — bei Bewegungen in einer Dimension nutzt man Vorzeichen. Impulse in dieselbe Richtung addieren sich, in entgegengesetzte Richtungen subtrahieren sich.</p>
+
+<h2>6.3 Inelastischer Stoß</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Inelastischer (unelastischer) Stoß</div>
+  Beim <strong>vollständig inelastischen Stoß</strong> bleiben die Körper nach dem Stoß zusammen und bewegen sich mit gemeinsamer Geschwindigkeit weiter. Der <strong>Impuls bleibt erhalten</strong>, die <strong>kinetische Energie nicht</strong> — ein Teil wird in Wärme und Verformung umgesetzt.
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Formel</div>
+  <span class="formel">m<sub>1</sub> · v<sub>1</sub> + m<sub>2</sub> · v<sub>2</sub> = (m<sub>1</sub> + m<sub>2</sub>) · v'</span>
+  <p style="font-size:13px;">v' ist die gemeinsame Geschwindigkeit nach dem Stoß.</p>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Beispiele inelastischer Stoß</div>
+  • Zwei Plastilinkugeln stoßen zusammen und kleben aneinander.<br>
+  • Auffahrunfall, bei dem sich die Autos verkeilen.<br>
+  • Pfeil bohrt sich in einen Apfel.<br>
+  • Eisenbahnwaggons koppeln aneinander an.
+</div>
+
+<h2>6.4 Elastischer Stoß (kompakt)</h2>
+
+<div class="box box-def">
+  <div class="box-title">Definition: Elastischer Stoß</div>
+  Beim <strong>elastischen Stoß</strong> trennen sich die Körper nach dem Stoß wieder und bewegen sich getrennt weiter. Sowohl der <strong>Impuls</strong> als auch die <strong>kinetische Energie</strong> bleiben erhalten.
+</div>
+
+<div class="box box-formel">
+  <div class="box-title">Erhaltungsgleichungen</div>
+  Impuls: <span class="formel">m<sub>1</sub>·v<sub>1</sub> + m<sub>2</sub>·v<sub>2</sub> = m<sub>1</sub>·v<sub>1</sub>' + m<sub>2</sub>·v<sub>2</sub>'</span>
+  Energie: <span class="formel">½ m<sub>1</sub> v<sub>1</sub>² + ½ m<sub>2</sub> v<sub>2</sub>² = ½ m<sub>1</sub> v<sub>1</sub>'² + ½ m<sub>2</sub> v<sub>2</sub>'²</span>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Beispiele elastischer Stoß</div>
+  Billardkugeln (näherungsweise), Newton-Pendel, Stahlkugeln, Tischtennisball auf harter Platte.
+</div>
+
+<div class="box box-merk">
+  <div class="box-title">Spezialfall: Gleiche Massen</div>
+  Stoßen zwei Körper gleicher Masse <strong>elastisch</strong> aufeinander, <strong>tauschen</strong> sie ihre Geschwindigkeiten. Genau das sieht man am Newton-Pendel: die Kugel am einen Ende bleibt stehen, die am anderen Ende schwingt mit gleicher Geschwindigkeit weiter.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Zusammenfassung Kapitel 5</div>
+  Der <strong>Impuls</strong> <span class="formel-inline">p = m·v</span> ist ein Vektor. Im abgeschlossenen System gilt der <strong>Impulserhaltungssatz</strong>: <span class="formel-inline">Σp<sub>vorher</sub> = Σp<sub>nachher</sub></span> bzw. bei zwei Körpern <span class="formel-inline">p<sub>1</sub> + p<sub>2</sub> = p<sub>1</sub>′ + p<sub>2</sub>′</span>. Beim <strong>vollkommen inelastischen Stoß</strong> bleiben die Körper zusammen — Impuls erhalten, kinetische Energie nicht (sie wird in Wärme/Verformung umgesetzt). Beim <strong>vollkommen elastischen Stoß</strong> trennen sich die Körper — Impuls UND kinetische Energie sind erhalten. Bei Aufgaben zu elastischen Stößen nutzt man die Formeln aus der Formelsammlung.
+</div>
+
+</section>
+
+<section class="page" id="formelsammlung" data-title="Formelsammlung" data-group="anhang">
+<h1>Formelsammlung</h1>
+
+<div class="chapter-intro">
+Alle wichtigen Formeln und Größen aus dem Skript auf einen Blick — perfekt für die letzten Minuten vor der Klassenarbeit.
+</div>
+
+<h2>Größen und Einheiten</h2>
+
+<table>
+  <tr><th>Größe</th><th>Symbol</th><th>SI-Einheit</th></tr>
+  <tr><td>Strecke / Ort</td><td>s, x</td><td>m</td></tr>
+  <tr><td>Zeit</td><td>t</td><td>s</td></tr>
+  <tr><td>Geschwindigkeit</td><td>v</td><td>m/s</td></tr>
+  <tr><td>Beschleunigung</td><td>a</td><td>m/s²</td></tr>
+  <tr><td>Masse</td><td>m</td><td>kg</td></tr>
+  <tr><td>Kraft</td><td>F</td><td>N = kg·m/s²</td></tr>
+  <tr><td>Ortsfaktor</td><td>g</td><td>N/kg ≈ 9,81</td></tr>
+  <tr><td>Impuls</td><td>p</td><td>kg·m/s</td></tr>
+  <tr><td>Arbeit / Energie</td><td>W, E</td><td>J = N·m</td></tr>
+</table>
+
+<h2>Kinematik</h2>
+
+<table>
+  <tr><th>Formel</th><th>Bedeutung</th></tr>
+  <tr><td><span class="formel-inline">v = Δs / Δt</span></td><td>Geschwindigkeit (Änderungsrate des Ortes)</td></tr>
+  <tr><td><span class="formel-inline">a = Δv / Δt</span></td><td>Beschleunigung (Änderungsrate der Geschwindigkeit)</td></tr>
+  <tr><td><span class="formel-inline">s = v · t</span></td><td>Gleichförmige Bewegung</td></tr>
+  <tr><td><span class="formel-inline">v(t) = v₀ + a · t</span></td><td>Geschw. bei gleichmäßig beschl. Bewegung</td></tr>
+  <tr><td><span class="formel-inline">s(t) = s₀ + v₀·t + ½·a·t²</span></td><td>Ort bei gleichmäßig beschl. Bewegung</td></tr>
+  <tr><td><span class="formel-inline">v(t) = g · t,&nbsp; s(t) = ½ · g · t²</span></td><td>Freier Fall (aus Ruhe)</td></tr>
+</table>
+
+<h2>Dynamik (Newton'sche Gesetze)</h2>
+
+<table>
+  <tr><th>Formel</th><th>Bedeutung</th></tr>
+  <tr><td><span class="formel-inline">F = m · a</span></td><td>2. Newton (Bewegungsformel, konstante Masse)</td></tr>
+  <tr><td><span class="formel-inline">F = Δp / Δt</span> = m · Δv / Δt</td><td>2. Newton (allgemeine Form)</td></tr>
+  <tr><td><span class="formel-inline">F<sub>A→B</sub> = − F<sub>B→A</sub></span></td><td>3. Newton (Wechselwirkungsgesetz)</td></tr>
+  <tr><td><span class="formel-inline">F<sub>G</sub> = m · g</span></td><td>Gewichtskraft</td></tr>
+</table>
+
+<h2>Impuls und Impulserhaltung</h2>
+
+<table>
+  <tr><th>Formel</th><th>Bedeutung</th></tr>
+  <tr><td><span class="formel-inline">p = m · v</span></td><td>Impuls</td></tr>
+  <tr><td><span class="formel-inline">F · Δt = Δp</span></td><td>Kraftstoß</td></tr>
+  <tr><td><span class="formel-inline">p<sub>1</sub> + p<sub>2</sub> = p<sub>1</sub>′ + p<sub>2</sub>′</span></td><td>Impulserhaltung (2 Körper)</td></tr>
+  <tr><td><span class="formel-inline">m<sub>1</sub>·v<sub>1</sub> + m<sub>2</sub>·v<sub>2</sub> = (m<sub>1</sub>+m<sub>2</sub>)·v′</span></td><td>Vollkommen inelastischer Stoß</td></tr>
+</table>
+
+<h2>Elastischer Stoß (1D, zwei Körper)</h2>
+
+<p style="font-size:13px; color:var(--text-muted); margin-top:8px;">Diese Formeln werden vom Lehrer in der Klassenarbeit zur Verfügung gestellt:</p>
+
+<div class="box box-formel">
+  <div class="box-title">Geschwindigkeiten nach dem elastischen Stoß</div>
+  <span class="formel">v<sub>1</sub>′ = ( (m<sub>1</sub> − m<sub>2</sub>) · v<sub>1</sub> + 2·m<sub>2</sub>·v<sub>2</sub> ) / (m<sub>1</sub> + m<sub>2</sub>)</span>
+  <span class="formel">v<sub>2</sub>′ = ( (m<sub>2</sub> − m<sub>1</sub>) · v<sub>2</sub> + 2·m<sub>1</sub>·v<sub>1</sub> ) / (m<sub>1</sub> + m<sub>2</sub>)</span>
+  <p style="font-size:13px; margin-top:8px;">Beim elastischen Stoß sind sowohl <strong>Impuls</strong> als auch <strong>kinetische Energie</strong> erhalten.</p>
+</div>
+
+<h2>Energie und Energieerhaltung</h2>
+
+<table>
+  <tr><th>Formel</th><th>Bedeutung</th></tr>
+  <tr><td><span class="formel-inline">W = F · s</span></td><td>Mechanische Arbeit</td></tr>
+  <tr><td><span class="formel-inline">E<sub>kin</sub> = ½ · m · v²</span></td><td>Kinetische Energie</td></tr>
+  <tr><td><span class="formel-inline">E<sub>Lage</sub> = m · g · h</span></td><td>Lageenergie</td></tr>
+  <tr><td><span class="formel-inline">E<sub>1</sub> + E<sub>2</sub> = E<sub>1</sub>′ + E<sub>2</sub>′</span></td><td>Energieerhaltung (2 Körper)</td></tr>
+</table>
+
+<h2>Wichtige Umrechnungen und Konstanten</h2>
+
+<table>
+  <tr><th>Umrechnung / Konstante</th><th>Wert</th></tr>
+  <tr><td>1 m/s</td><td>= 3,6 km/h</td></tr>
+  <tr><td>1 km/h</td><td>≈ 0,278 m/s</td></tr>
+  <tr><td>1 N</td><td>= 1 kg · m/s²</td></tr>
+  <tr><td>1 J</td><td>= 1 N·m = 1 kg·m²/s²</td></tr>
+  <tr><td>Ortsfaktor Erde</td><td>g ≈ 9,81 N/kg</td></tr>
+</table>
+
+<h2>Diagramm-Spickzettel</h2>
+
+<table>
+  <tr><th>Diagramm</th><th>Steigung</th><th>Fläche unter Kurve</th></tr>
+  <tr><td>s-t-Diagramm</td><td>Geschwindigkeit v</td><td>—</td></tr>
+  <tr><td>v-t-Diagramm</td><td>Beschleunigung a</td><td>Strecke s</td></tr>
+</table>
+
+<h2>Schema: Welche Erhaltungsgröße bei welchem Stoß?</h2>
+
+<table>
+  <tr><th>Stoßart</th><th>Impuls</th><th>Kinetische Energie</th></tr>
+  <tr><td>Vollkommen inelastisch (kleben)</td><td>erhalten</td><td>NICHT erhalten (→ Wärme, Verformung)</td></tr>
+  <tr><td>Vollkommen elastisch (trennen)</td><td>erhalten</td><td>erhalten</td></tr>
+</table>
+
+<p style="text-align:center; margin-top: 40px; padding: 20px; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border);">
+<strong>Viel Erfolg bei der Klassenarbeit!</strong><br>
+<span style="color: var(--text-muted); font-size: 14px;">Lernskript für die Klasse 10A der Deutschen Schule Bratislava — orientiert am Bildungsplan Physik Gymnasium Baden-Württemberg 2016 (Kapitel 3.2.6, 3.2.7, 3.3.5)</span>
+</p>
+
+</section>
+
+</main>
+
+<script>
+(function(){
+  const hamburger    = document.getElementById('hamburger');
+  const sidebar      = document.getElementById('sidebar');
+  const overlay      = document.getElementById('overlay');
+  const sidebarNav   = document.getElementById('sidebar-nav');
+  const topbarTitle  = document.querySelector('.topbar-title');
+  const pages        = Array.from(document.querySelectorAll('.page'));
+  const mainEl       = document.querySelector('main');
+
+  // === Sidebar open/close (mobile) ===
+  function openSidebar()  { sidebar.classList.add('open');  overlay.classList.add('show'); }
+  function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+
+  hamburger.addEventListener('click', () => {
+    if (sidebar.classList.contains('open')) closeSidebar(); else openSidebar();
+  });
+  overlay.addEventListener('click', closeSidebar);
+
+  // === Build the sidebar dynamically from the .page sections ===
+  const groupDefs = [
+    { key: 'home',    title: null,                     pages: ['page-home']                 },
+    { key: 'a',       title: 'Teil A · Grundlagen',    pages: pagesByGroup('a')             },
+    { key: 'b',       title: 'Teil B · Klassenarbeit', pages: pagesByGroup('b')             },
+    { key: 'anhang',  title: 'Anhang',                 pages: pagesByGroup('anhang')        }
+  ];
+
+  function pagesByGroup(g) {
+    return pages.filter(p => p.dataset.group === g).map(p => p.id);
+  }
+
+  buildSidebar();
+
+  function buildSidebar() {
+    groupDefs.forEach(group => {
+      // Home is rendered as a single special link (no submenu)
+      if (group.key === 'home') {
+        const homePage = document.getElementById('page-home');
+        if (!homePage) return;
+        const homeLink = document.createElement('a');
+        homeLink.href = '#page-home';
+        homeLink.className = 'sidebar-home';
+        homeLink.dataset.page = 'page-home';
+        homeLink.textContent = 'Übersicht';
+        homeLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigate('page-home');
+        });
+        sidebarNav.appendChild(homeLink);
+        return;
+      }
+
+      if (group.pages.length === 0) return;
+
+      const heading = document.createElement('h3');
+      heading.textContent = group.title;
+      sidebarNav.appendChild(heading);
+
+      group.pages.forEach(pageId => {
+        const groupEl = createGroupElement(pageId);
+        if (groupEl) sidebarNav.appendChild(groupEl);
+      });
+    });
+  }
+
+  function createGroupElement(pageId) {
+    const page = document.getElementById(pageId);
+    if (!page) return null;
+    const title = page.dataset.title || pageId;
+
+    const groupEl = document.createElement('div');
+    groupEl.className = 'sidebar-group';
+    groupEl.dataset.pageId = pageId;
+
+    const toggle = document.createElement('button');
+    toggle.className = 'sidebar-group-toggle';
+    toggle.type = 'button';
+    toggle.innerHTML = '<span class="label"></span><span class="arrow">&#9654;</span>';
+    toggle.querySelector('.label').textContent = title;
+    groupEl.appendChild(toggle);
+
+    const submenu = document.createElement('div');
+    submenu.className = 'sidebar-submenu';
+
+    // First entry: jump to top of chapter
+    const topLink = document.createElement('a');
+    topLink.href = '#' + pageId;
+    topLink.className = 'open-chapter';
+    topLink.dataset.page = pageId;
+    topLink.dataset.scrollTo = pageId;
+    topLink.textContent = 'Kapitel öffnen';
+    topLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      navigate(pageId, pageId);
+    });
+    submenu.appendChild(topLink);
+
+    // Add an entry for each h2 in the page
+    const h2s = page.querySelectorAll('h2');
+    h2s.forEach((h2, i) => {
+      const anchorId = pageId + '-sec' + (i + 1);
+      h2.id = anchorId;
+      const link = document.createElement('a');
+      link.href = '#' + anchorId;
+      link.dataset.page = pageId;
+      link.dataset.scrollTo = anchorId;
+      link.textContent = h2.textContent;
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigate(pageId, anchorId);
+      });
+      submenu.appendChild(link);
+    });
+
+    groupEl.appendChild(submenu);
+
+    // Toggle behavior: click on toggle expands/collapses, but does NOT navigate
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      const wasOpen = groupEl.classList.contains('open');
+      // Collapse all groups
+      sidebarNav.querySelectorAll('.sidebar-group').forEach(g => g.classList.remove('open'));
+      if (!wasOpen) groupEl.classList.add('open');
+    });
+
+    return groupEl;
+  }
+
+  // === Navigation: show one page, optionally scroll to anchor ===
+  function navigate(pageId, scrollAnchor) {
+    if (!document.getElementById(pageId)) pageId = 'page-home';
+
+    pages.forEach(p => p.classList.toggle('active', p.id === pageId));
+
+    // Update top bar title
+    const targetPage = document.getElementById(pageId);
+    topbarTitle.textContent = targetPage.dataset.title || 'Lernskript Mechanik';
+
+    // Update sidebar active states
+    sidebarNav.querySelectorAll('.active-page').forEach(el => el.classList.remove('active-page'));
+    sidebarNav.querySelectorAll('a.active-anchor').forEach(el => el.classList.remove('active-anchor'));
+
+    const homeLink = sidebarNav.querySelector('.sidebar-home');
+    if (homeLink && pageId === 'page-home') homeLink.classList.add('active-page');
+
+    const groupEl = sidebarNav.querySelector('.sidebar-group[data-page-id="' + pageId + '"]');
+    if (groupEl) {
+      sidebarNav.querySelectorAll('.sidebar-group').forEach(g => g.classList.remove('open'));
+      groupEl.classList.add('open');
+      groupEl.classList.add('active-page');
+
+      // Highlight the matching submenu link
+      if (scrollAnchor) {
+        const link = groupEl.querySelector('a[data-scroll-to="' + scrollAnchor + '"]');
+        if (link) link.classList.add('active-anchor');
+      }
+    }
+
+    // Update URL hash without firing hashchange
+    // (in some sandboxed contexts — e.g. about:srcdoc iframes — replaceState is blocked;
+    //  we ignore the error there, navigation still works in-memory)
+    const newHash = '#' + (scrollAnchor || pageId);
+    if (window.location.hash !== newHash) {
+      try { history.replaceState(null, '', newHash); } catch (e) { /* sandboxed: ignore */ }
+    }
+
+    // Scroll behavior
+    if (scrollAnchor && scrollAnchor !== pageId) {
+      const target = document.getElementById(scrollAnchor);
+      if (target) {
+        // Wait one frame so the page is visible before scrolling
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    // Close sidebar on mobile after navigation
+    if (window.innerWidth < 900) closeSidebar();
+  }
+
+  // === Resolve a hash (could be a page id or an h2 anchor) ===
+  function resolveHash(hash) {
+    hash = (hash || '').replace('#', '');
+    if (!hash) return { pageId: 'page-home', anchor: null };
+
+    const el = document.getElementById(hash);
+    if (!el) return { pageId: 'page-home', anchor: null };
+
+    if (el.classList.contains('page')) {
+      return { pageId: hash, anchor: null };
+    }
+    const parentPage = el.closest('.page');
+    if (parentPage) return { pageId: parentPage.id, anchor: hash };
+
+    return { pageId: 'page-home', anchor: null };
+  }
+
+  // === Handle browser navigation (back/forward, manual hash entry) ===
+  window.addEventListener('hashchange', () => {
+    const r = resolveHash(window.location.hash);
+    navigate(r.pageId, r.anchor || r.pageId);
+  });
+
+  // === Initial page load ===
+  const initial = resolveHash(window.location.hash);
+  navigate(initial.pageId, initial.anchor || initial.pageId);
+})();
+</script>
+
+</body>
+</html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        

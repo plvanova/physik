@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Übungsaufgaben Mechanik – Klasse 10A · Deutsche Schule Bratislava</title>
+<style>
+:root {
+  --bg: #fafafa;
+  --bg-card: #ffffff;
+  --text: #1f2937;
+  --text-muted: #4b5563;
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --accent-green: #059669;
+  --accent-orange: #d97706;
+  --accent-purple: #7c3aed;
+  --accent-red: #dc2626;
+  --border: #e5e7eb;
+  --code-bg: #f3f4f6;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === Top bar (mobile + desktop) === */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  background: #059669; /* grün — visuelles Signal: Übungsaufgaben */
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+/* Badges für Schwierigkeitsgrad */
+.badge-easy, .badge-medium, .badge-difficult {
+  display: inline-block;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 12px;
+  margin-left: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  vertical-align: middle;
+}
+.badge-easy      { background: #16a34a; }
+.badge-medium    { background: #0284c7; }
+.badge-difficult { background: #d97706; }
+
+/* Quellenangabe für Aufgaben (Referenz zum Original-AB) */
+.aufgabe-quelle {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.hamburger {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hamburger:hover { background: rgba(255,255,255,0.1); border-radius: 6px; }
+
+.topbar-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* === Sidebar === */
+.sidebar {
+  position: fixed;
+  top: 56px;
+  left: -300px;
+  width: 280px;
+  height: calc(100vh - 56px);
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  transition: left 0.25s ease;
+  z-index: 90;
+  padding: 16px 0;
+}
+
+.sidebar.open { left: 0; box-shadow: var(--shadow-lg); }
+
+.sidebar-overlay {
+  position: fixed;
+  top: 56px; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 85;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.sidebar-overlay.show { opacity: 1; pointer-events: auto; }
+
+.sidebar nav { padding: 0 12px; }
+
+.sidebar h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.8px;
+  margin: 16px 8px 6px;
+  font-weight: 600;
+}
+
+.sidebar a {
+  display: block;
+  padding: 8px 12px;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.sidebar a:hover { background: var(--code-bg); color: var(--primary); }
+.sidebar a.chapter { font-weight: 600; color: var(--primary-dark); }
+.sidebar a.subsection { padding-left: 24px; font-size: 13px; color: var(--text-muted); }
+
+/* === Main content === */
+main {
+  padding: 80px 20px 60px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1 {
+  color: var(--primary-dark);
+  font-size: 28px;
+  margin: 32px 0 12px;
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 8px;
+}
+
+h2 {
+  color: var(--primary-dark);
+  font-size: 22px;
+  margin: 28px 0 10px;
+  padding-top: 8px;
+}
+
+h3 {
+  color: var(--text);
+  font-size: 18px;
+  margin: 22px 0 8px;
+}
+
+h4 {
+  color: var(--text);
+  font-size: 16px;
+  margin: 16px 0 6px;
+  font-weight: 600;
+}
+
+p { margin: 8px 0; }
+
+strong { color: var(--primary-dark); font-weight: 600; }
+
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin: 4px 0; }
+
+/* === Boxes === */
+.box {
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  border-left: 4px solid;
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+
+.box .box-title {
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.box-def    { border-color: var(--accent-green);  background: #ecfdf5; }
+.box-def    .box-title { color: var(--accent-green); }
+.box-formel { border-color: var(--primary);       background: #eff6ff; }
+.box-formel .box-title { color: var(--primary-dark); }
+.box-bsp    { border-color: var(--accent-purple); background: #f5f3ff; }
+.box-bsp    .box-title { color: var(--accent-purple); }
+.box-fehler { border-color: var(--accent-red);    background: #fef2f2; }
+.box-fehler .box-title { color: var(--accent-red); }
+.box-merk   { border-color: var(--accent-orange); background: #fffbeb; }
+.box-merk   .box-title { color: var(--accent-orange); }
+.box-zus    { border-color: var(--text-muted);    background: #f9fafb; }
+.box-zus    .box-title { color: var(--text-muted); }
+.box-diagramm { border-color: #0891b2; background: #ecfeff; }
+.box-diagramm .box-title { color: #0891b2; }
+
+/* === Formula === */
+.formel {
+  display: block;
+  font-family: "Cambria Math", "Latin Modern Math", Georgia, serif;
+  font-size: 18px;
+  text-align: center;
+  margin: 12px 0;
+  padding: 10px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.formel-inline {
+  font-family: "Cambria Math", "Latin Modern Math", Georgia, serif;
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+
+/* === Tables === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+th {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px;
+  text-align: left;
+  font-weight: 600;
+}
+
+td {
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+
+tr:nth-child(even) td { background: #f9fafb; }
+
+/* === SVG diagrams === */
+.svg-wrapper {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
+  text-align: center;
+}
+
+.svg-wrapper svg { max-width: 100%; height: auto; }
+
+.svg-caption {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* === Chapter intro === */
+.chapter-intro {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 16px 0 24px;
+  border-left: 4px solid var(--primary);
+}
+
+/* === Desktop layout === */
+@media (min-width: 900px) {
+  .hamburger { display: none; }
+  .sidebar {
+    left: 0;
+    width: 280px;
+  }
+  .sidebar-overlay { display: none; }
+  main {
+    margin-left: 280px;
+    max-width: 820px;
+    padding: 80px 40px 80px;
+  }
+  .topbar-title { margin-left: 280px; }
+}
+
+/* === Page navigation: only one chapter visible at a time === */
+.page { display: none; }
+.page.active { display: block; }
+
+/* === Sidebar: home link === */
+.sidebar-home {
+  display: block;
+  padding: 10px 12px;
+  margin: 0 0 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 6px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+.sidebar-home:hover { background: var(--code-bg); color: var(--primary); }
+.sidebar-home.active-page {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* === Sidebar: collapsible groups === */
+.sidebar-group { margin-bottom: 2px; }
+.sidebar-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 9px 12px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-dark);
+  cursor: pointer;
+  border-radius: 6px;
+}
+.sidebar-group-toggle:hover { background: var(--code-bg); }
+.sidebar-group-toggle .label { flex: 1; padding-right: 8px; }
+.sidebar-group-toggle .arrow {
+  font-size: 11px;
+  transition: transform 0.2s ease;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.sidebar-group.open .sidebar-group-toggle {
+  background: #eff6ff;
+}
+.sidebar-group.open .sidebar-group-toggle .arrow {
+  transform: rotate(90deg);
+}
+.sidebar-group.active-page > .sidebar-group-toggle {
+  background: var(--primary);
+  color: #fff;
+}
+.sidebar-group.active-page > .sidebar-group-toggle .arrow {
+  color: rgba(255,255,255,0.85);
+}
+.sidebar-submenu {
+  display: none;
+  padding: 4px 0 6px;
+  border-left: 2px solid var(--border);
+  margin: 0 0 4px 16px;
+}
+.sidebar-group.open .sidebar-submenu { display: block; }
+.sidebar-submenu a {
+  display: block;
+  padding: 6px 10px 6px 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 0 6px 6px 0;
+  margin: 1px 0;
+  line-height: 1.4;
+}
+.sidebar-submenu a:hover {
+  background: var(--code-bg);
+  color: var(--primary);
+}
+.sidebar-submenu a.open-chapter {
+  font-weight: 600;
+  color: var(--primary);
+}
+.sidebar-submenu a.active-anchor {
+  background: #dbeafe;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+/* === DSB Logo === */
+.sidebar-header {
+  padding: 14px 12px 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+  text-align: center;
+}
+.sidebar-header .dsb-logo-svg {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px;
+}
+.sidebar-header .school-tagline {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+.home-logo-wrapper {
+  text-align: center;
+  margin: 8px 0 28px;
+}
+.home-logo-wrapper .dsb-logo-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.home-school-line {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin: 0 0 24px;
+  letter-spacing: 0.3px;
+}
+
+/* === Print styles — for PDF export and browser printing === */
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  html { scroll-padding-top: 0; }
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
+    background: #fff;
+  }
+  .topbar, .sidebar, .sidebar-overlay, .hamburger { display: none !important; }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  /* alle Kapitel anzeigen */
+  .page { display: block !important; }
+  /* Seitenumbruch vor jedem Kapitel (außer dem ersten) */
+  .page { page-break-before: always; break-before: page; }
+  .page:first-of-type { page-break-before: auto; break-before: auto; }
+  /* nicht innerhalb wichtiger Elemente umbrechen */
+  .box, table, .svg-wrapper, .chapter-intro {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+  /* Farben/Hintergründe weiterhin drucken */
+  .box, .chapter-intro, table, th, .svg-wrapper { box-shadow: none !important; }
+  /* Übersichtsseite kompakter */
+  .home-logo-wrapper .dsb-logo-svg { max-width: 240px; }
+  /* Hyperlinks ohne URL-Aufdruck */
+  a, a:visited { color: var(--primary-dark); text-decoration: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- DSB-Logo als wiederverwendbares Symbol (einmalig definiert, mehrfach via <use> referenzierbar) -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <style>
+      .dsbc1,.dsbc2,.dsbc3,.dsbc4{fill-rule:evenodd}
+      .dsbc1{fill:#fcb036}.dsbc2{fill:#bf202f}.dsbc3{fill:#2a2728}.dsbc4{fill:#fbb034}.dsbc5{fill:#231f20}
+    </style>
+  </defs>
+  <symbol id="dsb-logo" viewBox="0 0 502.58 263.27">
+    <g>
+      <path class="dsbc4" d="M388.83,104.85c-2.6.26-5.04-.69-7.53-1.13-18.98-3.32-37.98-3.64-57.05-.86-17.15,2.5-33.47,7.6-48.96,15.37-5.94,2.98-11.66,6.34-17.17,10.05-.51.34-.95.85-1.75.86-.05-1.02.46-1.85.82-2.71,7.45-17.68,17.52-33.73,30.21-48.13,9-10.2,19.15-19.03,30.69-26.26,8.24-5.16,16.99-9.22,26.19-12.33.59-.2,1.21-.33,2.06-.56-.45.75-1.05.91-1.53,1.21-8.72,5.37-15.87,12.35-21.35,21.01-1.24,1.96-2.25,4.05-2.84,6.32-1.16,4.45-.12,7.51,3.61,10.3,2.92,2.18,6.27,3.53,9.75,4.48,10.81,2.94,21.34,6.69,31.74,10.83,7.21,2.87,14.26,6.08,20.93,10.09.74.45,1.58.77,2.14,1.48l.03-.03Z"/>
+      <path class="dsbc3" d="M168.44,60.97c-.01-5.85,4.66-8.86,9.99-6.43,5.03,2.29,8.54,8.71,7.53,13.76-.87,4.34-4.35,6.41-8.59,5.11-4.93-1.52-8.91-7.06-8.93-12.44Z"/>
+      <path class="dsbc1" d="M339.58,60.79c1.97-.07,3.81.41,5.47,1.47,2.27,1.45,3.24,4.04,2.6,6.67-.27,1.1-.75,2.11-1.39,3.03-2.89,4.14-9.18,6.42-14.06,5.1-4.99-1.35-6.78-5.91-4.02-10.29,2.27-3.61,6.79-5.98,11.41-5.98Z"/>
+      <path class="dsbc3" d="M202.32,5.73c-.38.86-.6,1.28-.76,1.72-2,5.49-3.57,11.11-4.77,16.82-2.76,13.16-4.8,26.42-5.69,39.85-.22,3.36-.82,6.68-2.09,9.82-2.14,5.3-5.76,7.3-11.42,6.34-2.37-.4-4.67-1.09-6.89-2.02-7.32-3.06-13.77-7.46-19.7-12.66-.78-.93-4.2-4.42-5.09-5.44.4,1.3,2.61,5.23,3.93,7.09.02.03.03.03.04.03,6.74,10.8,15.04,20.27,24.78,28.46,20.94,17.59,45.12,28.52,71.63,34.6,1.92.44,3.83.97,6.14.96-34.84-34.62-49.92-76.88-50.11-125.57Z"/>
+      <g>
+        <path class="dsbc2" d="M309.27,17.8c-12.86,5.57-25.24,12.04-37.05,19.6-3.5,2.24-7.04,4.43-11.01,5.78-6.23,2.12-10.29.5-13.31-5.35-.29-.57-.53-1.16-.78-1.75-1.06-2.51-1.9-5.11-2.31-7.8-1.01-6.73-1.72-12.88-.94-20.53.09-.84.23-1.69.34-2.53.44-1.74.87-3.49,1.31-5.23-.88,1.33-1.42,2.78-2.09,4.25q-1.51,3.3-3.28,8.65c-1.34,4.02-4.16,12.72-5.94,29.76-.14,1.33-.32,5.03-.34,6.37-.59,35.64,6.85,60.16,18.37,80.05.27-1.5.46-2.41.59-3.33,2.49-18.25,8.12-35.49,16.73-51.75,12.45-23.49,29.54-43.01,50.79-58.93.65-.49,1.48-.82,2.01-1.91-4.65,1.34-8.93,2.85-13.1,4.66Z"/>
+        <path class="dsbc2" d="M257.06,38.05c2.9,1.22,5.49.27,7.73-1.71,2.7-2.38,4.13-5.42,4.55-8.97.27-2.28-.01-4.47-1.12-6.5-1.36-2.49-4-3.77-6.64-3.2-1.59.34-3,1.08-4.2,2.19-2.98,2.75-4.4,6.2-4.48,10.22,0,.48-.05.96,0,1.44.34,2.83,1.33,5.36,4.14,6.55Z"/>
+      </g>
+      <path class="dsbc1" d="M388.8,104.88c.05.04.16.12.15.12-.07.11-.12.06-.12-.15,0,0-.03.03-.03.03Z"/>
+      <g>
+        <path class="dsbc5" d="M0,155.59c3.35-.51,7.34-.88,11.7-.88,7.9,0,13.53,1.83,17.26,5.31,3.79,3.48,6.01,8.41,6.01,15.3s-2.15,12.65-6.13,16.57c-3.98,3.98-10.56,6.13-18.84,6.13-3.92,0-7.21-.19-9.99-.51v-41.92ZM5.5,193.28c1.39.25,3.41.32,5.56.32,11.76,0,18.15-6.58,18.15-18.08.06-10.05-5.63-16.44-17.26-16.44-2.85,0-5,.25-6.45.57v33.64Z"/>
+        <path class="dsbc5" d="M64.18,177.66h-16.57v15.37h18.46v4.62h-23.96v-42.62h23.02v4.62h-17.52v13.47h16.57v4.55Z"/>
+        <path class="dsbc5" d="M78.73,155.02v25.23c0,9.55,4.24,13.59,9.93,13.59,6.32,0,10.37-4.17,10.37-13.59v-25.23h5.56v24.85c0,13.09-6.89,18.46-16.12,18.46-8.73,0-15.3-5-15.3-18.21v-25.1h5.56Z"/>
+        <path class="dsbc5" d="M122.23,159.7h-12.96v-4.68h31.55v4.68h-13.03v37.94h-5.56v-37.94Z"/>
+        <path class="dsbc5" d="M144.43,190.94c2.47,1.52,6.07,2.78,9.86,2.78,5.63,0,8.92-2.97,8.92-7.27,0-3.98-2.28-6.26-8.03-8.47-6.96-2.47-11.26-6.07-11.26-12.08,0-6.64,5.5-11.57,13.78-11.57,4.36,0,7.52,1.01,9.42,2.09l-1.52,4.49c-1.39-.76-4.24-2.02-8.09-2.02-5.82,0-8.03,3.48-8.03,6.39,0,3.98,2.59,5.94,8.47,8.22,7.21,2.78,10.88,6.26,10.88,12.52,0,6.58-4.87,12.27-14.92,12.27-4.11,0-8.6-1.2-10.88-2.72l1.39-4.62Z"/>
+        <path class="dsbc5" d="M206.14,196.25c-2.02,1.01-6.07,2.02-11.25,2.02-12.01,0-21.06-7.59-21.06-21.56s9.04-22.38,22.26-22.38c5.31,0,8.66,1.14,10.12,1.9l-1.33,4.49c-2.09-1.01-5.06-1.77-8.6-1.77-9.99,0-16.63,6.39-16.63,17.58,0,10.43,6.01,17.14,16.38,17.14,3.35,0,6.77-.7,8.98-1.77l1.14,4.36Z"/>
+        <path class="dsbc5" d="M218.54,155.02v17.83h20.61v-17.83h5.56v42.62h-5.56v-19.98h-20.61v19.98h-5.5v-42.62h5.5Z"/>
+        <path class="dsbc5" d="M276.33,177.66h-16.57v15.37h18.46v4.62h-23.96v-42.62h23.02v4.62h-17.52v13.47h16.57v4.55Z"/>
+        <path class="dsbc5" d="M298.02,190.94c2.47,1.52,6.07,2.78,9.86,2.78,5.63,0,8.92-2.97,8.92-7.27,0-3.98-2.28-6.26-8.03-8.47-6.96-2.47-11.26-6.07-11.26-12.08,0-6.64,5.5-11.57,13.79-11.57,4.36,0,7.52,1.01,9.42,2.09l-1.52,4.49c-1.39-.76-4.24-2.02-8.09-2.02-5.82,0-8.03,3.48-8.03,6.39,0,3.98,2.59,5.94,8.47,8.22,7.21,2.78,10.88,6.26,10.88,12.52,0,6.58-4.87,12.27-14.92,12.27-4.11,0-8.6-1.2-10.87-2.72l1.39-4.62Z"/>
+        <path class="dsbc5" d="M359.74,196.25c-2.02,1.01-6.07,2.02-11.25,2.02-12.01,0-21.06-7.59-21.06-21.56s9.04-22.38,22.26-22.38c5.31,0,8.66,1.14,10.12,1.9l-1.33,4.49c-2.09-1.01-5.06-1.77-8.6-1.77-9.99,0-16.63,6.39-16.63,17.58,0,10.43,6.01,17.14,16.38,17.14,3.35,0,6.77-.7,8.98-1.77l1.14,4.36Z"/>
+        <path class="dsbc5" d="M372.13,155.02v17.83h20.61v-17.83h5.56v42.62h-5.56v-19.98h-20.61v19.98h-5.5v-42.62h5.5Z"/>
+        <path class="dsbc5" d="M413.36,155.02v25.23c0,9.55,4.24,13.59,9.93,13.59,6.32,0,10.37-4.17,10.37-13.59v-25.23h5.56v24.85c0,13.09-6.89,18.46-16.12,18.46-8.73,0-15.3-5-15.3-18.21v-25.1h5.56Z"/>
+        <path class="dsbc5" d="M448.77,155.02h5.5v38h18.21v4.62h-23.71v-42.62Z"/>
+        <path class="dsbc5" d="M500.69,177.66h-16.57v15.37h18.46v4.62h-23.96v-42.62h23.02v4.62h-17.52v13.47h16.57v4.55Z"/>
+        <path class="dsbc5" d="M97,220.59c2.4-.51,6.2-.88,10.05-.88,5.5,0,9.04.95,11.7,3.1,2.21,1.64,3.54,4.17,3.54,7.53,0,4.11-2.72,7.71-7.21,9.36v.13c4.05,1.01,8.79,4.36,8.79,10.69,0,3.67-1.45,6.45-3.6,8.54-2.97,2.72-7.78,3.98-14.73,3.98-3.79,0-6.7-.25-8.54-.51v-41.92ZM102.5,238.04h5c5.82,0,9.23-3.04,9.23-7.15,0-5-3.79-6.95-9.36-6.95-2.53,0-3.98.19-4.87.38v13.72ZM102.5,258.47c1.08.19,2.66.25,4.62.25,5.69,0,10.94-2.09,10.94-8.28,0-5.82-5-8.22-11-8.22h-4.55v16.25Z"/>
+        <path class="dsbc5" d="M131.27,220.59c2.78-.57,6.77-.88,10.56-.88,5.88,0,9.67,1.07,12.33,3.48,2.15,1.9,3.35,4.81,3.35,8.09,0,5.63-3.54,9.36-8.03,10.88v.19c3.29,1.14,5.25,4.17,6.26,8.6,1.39,5.94,2.4,10.05,3.29,11.7h-5.69c-.7-1.2-1.64-4.87-2.85-10.18-1.26-5.88-3.54-8.09-8.54-8.28h-5.18v18.46h-5.5v-42.05ZM136.77,240h5.63c5.88,0,9.61-3.22,9.61-8.09,0-5.5-3.98-7.9-9.8-7.97-2.66,0-4.55.25-5.44.51v15.55Z"/>
+        <path class="dsbc5" d="M172.5,249.23l-4.43,13.41h-5.69l14.48-42.62h6.64l14.54,42.62h-5.88l-4.55-13.41h-15.11ZM186.47,244.93l-4.17-12.27c-.95-2.78-1.58-5.31-2.21-7.78h-.13c-.63,2.53-1.33,5.12-2.15,7.71l-4.17,12.33h12.84Z"/>
+        <path class="dsbc5" d="M207.53,224.7h-12.96v-4.68h31.55v4.68h-13.03v37.94h-5.56v-37.94Z"/>
+        <path class="dsbc5" d="M236.37,220.02v42.62h-5.5v-42.62h5.5Z"/>
+        <path class="dsbc5" d="M245.22,255.94c2.47,1.52,6.07,2.78,9.86,2.78,5.63,0,8.92-2.97,8.92-7.27,0-3.98-2.28-6.26-8.03-8.47-6.96-2.47-11.26-6.07-11.26-12.08,0-6.64,5.5-11.57,13.79-11.57,4.36,0,7.52,1.01,9.42,2.09l-1.52,4.49c-1.39-.76-4.24-2.02-8.09-2.02-5.82,0-8.03,3.48-8.03,6.39,0,3.98,2.59,5.94,8.47,8.22,7.21,2.78,10.88,6.26,10.88,12.52,0,6.58-4.87,12.27-14.92,12.27-4.11,0-8.6-1.2-10.88-2.72l1.39-4.62Z"/>
+        <path class="dsbc5" d="M277.15,220.02h5.5v38h18.21v4.62h-23.71v-42.62Z"/>
+        <path class="dsbc5" d="M313.89,249.23l-4.43,13.41h-5.69l14.48-42.62h6.64l14.54,42.62h-5.88l-4.55-13.41h-15.11ZM327.87,244.93l-4.17-12.27c-.95-2.78-1.58-5.31-2.21-7.78h-.13c-.63,2.53-1.33,5.12-2.15,7.71l-4.17,12.33h12.84Z"/>
+        <path class="dsbc5" d="M351.71,262.64l-13.91-42.62h5.94l6.64,20.99c1.83,5.75,3.42,10.94,4.55,15.94h.13c1.2-4.93,2.97-10.31,4.87-15.87l7.21-21.06h5.88l-15.24,42.62h-6.07Z"/>
+        <path class="dsbc5" d="M380.92,249.23l-4.43,13.41h-5.69l14.48-42.62h6.64l14.54,42.62h-5.88l-4.55-13.41h-15.11ZM394.9,244.93l-4.17-12.27c-.95-2.78-1.58-5.31-2.21-7.78h-.13c-.63,2.53-1.33,5.12-2.15,7.71l-4.17,12.33h12.84Z"/>
+      </g>
+    </g>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <button class="hamburger" id="hamburger" aria-label="Menü öffnen">&#9776;</button>
+  <div class="topbar-title">Übungsaufgaben Mechanik – 10A</div>
+</header>
+
+<div class="sidebar-overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <svg class="dsb-logo-svg" viewBox="0 0 502.58 263.27" role="img" aria-label="Deutsche Schule Bratislava"><use href="#dsb-logo"/></svg>
+    <div class="school-tagline">Übungsaufgaben Mechanik · 10A</div>
+  </div>
+  <nav id="sidebar-nav">
+    <!-- Wird zur Laufzeit von JavaScript befüllt -->
+  </nav>
+</aside>
+
+<main>
+
+<section class="page active" id="page-home" data-title="Übersicht">
+<div class="home-logo-wrapper">
+  <svg class="dsb-logo-svg" viewBox="0 0 502.58 263.27" role="img" aria-label="Deutsche Schule Bratislava"><use href="#dsb-logo"/></svg>
+</div>
+<p class="home-school-line">Deutsche Schule Bratislava · Klasse 10A</p>
+<h1 style="margin-top:0; text-align:center; border-bottom: none; padding-bottom: 0;">Übungsaufgaben Mechanik</h1>
+<p style="color:var(--text-muted); font-size:15px; text-align:center;">Vorbereitung auf die Klassenarbeit am 11.05.2026</p>
+
+<h2>So gehst du vor</h2>
+<p>Die Übungsaufgaben sind nach den Themen von Herr Sauer geordnet. Wähle ein Thema im Menü links, rechne die Aufgaben durch und vergleiche dann mit den <strong>Lösungen</strong> ganz am Ende. Wenn du eine Aufgabe nicht lösen kannst, lies dir den entsprechenden Abschnitt im Lernskript noch einmal durch und versuche es erneut, bevor du in die Lösung schaust.</p>
+
+<h2>Themenübersicht</h2>
+
+<h3 style="color: var(--primary-dark); margin-top: 16px;">Grundwissen Bewegung</h3>
+<ul>
+  <li><strong>Thema 1:</strong> Gleichförmige Bewegung</li>
+  <li><strong>Thema 2:</strong> Gleichmäßig beschleunigte Bewegung</li>
+</ul>
+
+<h3 style="color: var(--primary-dark); margin-top: 16px;">Newton & Größen</h3>
+<ul>
+  <li><strong>Thema 3:</strong> Newton'sche Gesetze anwenden</li>
+  <li><strong>Thema 4:</strong> Größen berechnen (v, p, E<sub>kin</sub>, F)</li>
+  <li><strong>Thema 5:</strong> Diagramme ablesen</li>
+</ul>
+
+<h3 style="color: var(--primary-dark); margin-top: 16px;">Erhaltungssätze</h3>
+<ul>
+  <li><strong>Thema 6:</strong> Energieerhaltung anwenden</li>
+  <li><strong>Thema 7:</strong> Vollkommen unelastische Stöße</li>
+  <li><strong>Thema 8:</strong> Vollkommen elastische Stöße</li>
+  <li><strong>Thema 9:</strong> Erhaltungssätze nachweisen</li>
+</ul>
+
+<h3 style="color: var(--primary-dark); margin-top: 16px;">Anhang</h3>
+<ul>
+  <li><strong>Lösungen</strong> – Lösungswege und Ergebnisse zu allen Aufgaben</li>
+</ul>
+
+<p style="margin-top:24px; color: var(--text-muted); font-size: 14px;">Tipp: Auf dem Smartphone öffnest du das Menü mit dem Hamburger-Symbol oben links. Auf dem Computer ist das Menü dauerhaft sichtbar.</p>
+</section>
+
+<!-- ============================================ -->
+<!-- THEMA 1: GLEICHFÖRMIGE BEWEGUNG -->
+<!-- ============================================ -->
+<section class="page" id="thema1" data-title="1. Gleichförmige Bewegung" data-group="grundwissen">
+<h1>Thema 1: Gleichförmige Bewegung</h1>
+
+<div class="chapter-intro">
+Ein Körper bewegt sich gleichförmig, wenn die Geschwindigkeit konstant ist. Es gilt: <span class="formel-inline">s = v · t</span>. Wichtige Umrechnung: <span class="formel-inline">1 m/s = 3,6 km/h</span>.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 1.1 — Auto auf der Autobahn <span class="badge-easy">einfach</span></div>
+  Ein Auto fährt mit konstanter Geschwindigkeit von <strong>72 km/h</strong>.<br>
+  a) Rechne die Geschwindigkeit in m/s um.<br>
+  b) Welche Strecke legt es in 5 Minuten zurück?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 1.2 — Zugfahrt <span class="badge-easy">einfach</span></div>
+  Ein Zug legt in <strong>4,5 Stunden</strong> eine Strecke von <strong>540 km</strong> zurück.<br>
+  a) Berechne die Durchschnittsgeschwindigkeit in km/h.<br>
+  b) Wandle das Ergebnis in m/s um.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 1.3 — Zwei Läufer <span class="badge-easy">einfach</span></div>
+  Zwei Läufer starten gleichzeitig vom selben Punkt in dieselbe Richtung. Läufer A läuft mit konstant <strong>4 m/s</strong>, Läufer B mit konstant <strong>5 m/s</strong>.<br>
+  Wie groß ist der Abstand zwischen den beiden nach 30 Sekunden?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 1.4 — Begegnung auf der Autobahn <span class="badge-difficult">schwierig</span></div>
+  Auto A startet in Stuttgart und fährt mit konstant <strong>100 km/h</strong> Richtung München. Genau <strong>30 Minuten später</strong> startet Auto B in München (Entfernung Stuttgart–München = 220 km) und fährt mit konstant <strong>110 km/h</strong> in Richtung Stuttgart.<br>
+  a) Wie viele Stunden nach dem Start von Auto A treffen sich die beiden?<br>
+  b) Wie weit ist der Treffpunkt von Stuttgart entfernt?
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- THEMA 2: GLEICHMÄßIG BESCHLEUNIGTE BEWEGUNG -->
+<!-- ============================================ -->
+<section class="page" id="thema2" data-title="2. Gleichmäßig beschleunigte Bewegung" data-group="grundwissen">
+<h1>Thema 2: Gleichmäßig beschleunigte Bewegung</h1>
+
+<div class="chapter-intro">
+Bei konstanter Beschleunigung gilt aus dem Stand: <span class="formel-inline">v = a · t</span> und <span class="formel-inline">s = ½ · a · t²</span>. Beim freien Fall ist <span class="formel-inline">a = g ≈ 9,81 m/s²</span> (zur Vereinfachung darfst du oft mit <span class="formel-inline">g ≈ 10 m/s²</span> rechnen).
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 2.1 — Auto an der Ampel <span class="badge-easy">einfach</span></div>
+  Ein Auto beschleunigt aus dem Stand mit <strong>a = 3 m/s²</strong>.<br>
+  a) Welche Geschwindigkeit hat es nach 8 Sekunden? (Antwort in m/s und km/h)<br>
+  b) Welche Strecke hat es in dieser Zeit zurückgelegt?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 2.2 — Fahrradfahrer bremst <span class="badge-easy">einfach</span></div>
+  Ein Fahrradfahrer fährt mit <strong>8 m/s</strong> und bremst gleichmäßig in <strong>4 Sekunden</strong> bis zum Stillstand.<br>
+  a) Wie groß ist die Bremsbeschleunigung (Verzögerung)?<br>
+  b) Welche Strecke legt er während des Bremsvorgangs zurück?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 2.3 — Apfel fällt vom Baum <span class="badge-medium">mittel</span></div>
+  Ein Apfel fällt aus einer Höhe von <strong>5 m</strong> aus der Ruhe (Luftwiderstand vernachlässigen, g = 9,81 m/s²).<br>
+  a) Wie lange dauert der Fall?<br>
+  b) Mit welcher Geschwindigkeit kommt der Apfel am Boden an?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 2.4 — Drei Bewegungsphasen <span class="badge-difficult">schwierig</span></div>
+  Ein Auto durchläuft drei aufeinanderfolgende Phasen:<br>
+  &bull; <strong>Phase 1:</strong> aus dem Stand mit a&#8321; = 4 m/s² beschleunigen, 5 Sekunden lang.<br>
+  &bull; <strong>Phase 2:</strong> mit der erreichten Geschwindigkeit 10 Sekunden gleichförmig weiterfahren.<br>
+  &bull; <strong>Phase 3:</strong> mit a&#8323; = &minus;2,5 m/s² gleichmäßig bis zum Stillstand bremsen.<br>
+  a) Welche Geschwindigkeit hat das Auto am Ende von Phase 1?<br>
+  b) Wie lange dauert Phase 3?<br>
+  c) Welche Gesamtstrecke legt das Auto zurück?
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- THEMA 3: NEWTON'SCHE GESETZE -->
+<!-- ============================================ -->
+<section class="page" id="thema3" data-title="3. Newton'sche Gesetze" data-group="newton">
+<h1>Thema 3: Newton'sche Gesetze anwenden</h1>
+
+<div class="chapter-intro">
+Die drei Newton'schen Gesetze: 1. Trägheitsgesetz (ohne resultierende Kraft keine Geschwindigkeitsänderung), 2. Bewegungsgesetz <span class="formel-inline">F = m · a</span>, 3. Wechselwirkungsgesetz (actio = reactio). In Aufgaben sollst du Sachverhalte erklären oder Größen berechnen.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 3.1 — Vollbremsung im Bus <span class="badge-easy">einfach</span></div>
+  Du stehst in einem fahrenden Bus, ohne dich festzuhalten. Plötzlich bremst der Fahrer scharf.<br>
+  Erkläre mithilfe des <strong>Trägheitsgesetzes</strong>, was mit dir passiert und warum.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 3.2 — Schlitten ziehen <span class="badge-easy">einfach</span></div>
+  Eine Person zieht einen Schlitten der Masse <strong>m = 20 kg</strong> mit einer konstanten Kraft von <strong>F = 60 N</strong> (Reibung wird vernachlässigt).<br>
+  Welche Beschleunigung erfährt der Schlitten?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 3.3 — Rudern auf dem See <span class="badge-easy">einfach</span></div>
+  Beim Rudern bewegt sich das Boot vorwärts, obwohl der Ruderer die Ruderblätter nach hinten durchs Wasser zieht.<br>
+  Erkläre, was hier passiert, mit dem <strong>Wechselwirkungsgesetz</strong>.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 3.4 — Trägheit definieren <span class="badge-easy">einfach</span></div>
+  a) Definiere mit eigenen Worten den physikalischen Begriff der <strong>Trägheit</strong>.<br>
+  b) Erkläre die Trägheit anhand einer Erscheinung im Alltag (z. B. im Auto, im Bus, beim Sport).
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — Klausur 2017 (Aufgabe 2d)</div>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 3.5 — Beschleunigtes Auto <span class="badge-medium">mittel</span></div>
+  Ein Auto mit der Masse <strong>1200 kg</strong> beschleunigt von 0 auf 20 m/s in <strong>8 Sekunden</strong>.<br>
+  a) Welche Beschleunigung erfährt das Auto?<br>
+  b) Welche Antriebskraft muss der Motor aufbringen (Reibung vernachlässigt)?
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — AB 2025-12-08 „Newton II" (Aufgabe 7)</div>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 3.6 — Person im Aufzug <span class="badge-difficult">schwierig</span></div>
+  Eine Person mit Masse <strong>m = 60 kg</strong> steht in einem Aufzug, der gerade mit <strong>a = 2 m/s²</strong> nach oben beschleunigt (g = 9,81 m/s²).<br>
+  a) Welche Gewichtskraft wirkt auf die Person?<br>
+  b) Berechne die resultierende Kraft, die die Person nach oben beschleunigt.<br>
+  c) Mit welcher Kraft drückt der Aufzugboden die Person nach oben (Normalkraft)? Erkläre mit dem 2. Newton'schen Gesetz, warum diese Kraft größer ist als die Gewichtskraft.
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- THEMA 4: GRÖßEN BERECHNEN -->
+<!-- ============================================ -->
+<section class="page" id="thema4" data-title="4. Größen berechnen" data-group="newton">
+<h1>Thema 4: Größen berechnen (v, p, E<sub>kin</sub>, F)</h1>
+
+<div class="chapter-intro">
+Die zentralen Formeln: Geschwindigkeit <span class="formel-inline">v = s/t</span>, Impuls <span class="formel-inline">p = m · v</span>, kinetische Energie <span class="formel-inline">E<sub>kin</sub> = ½ · m · v²</span>, Kraft <span class="formel-inline">F = m · a</span> oder <span class="formel-inline">F = Δp/Δt</span>.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 4.1 — Tennisball <span class="badge-easy">einfach</span></div>
+  Ein Tennisball hat die Masse <strong>m = 60 g</strong> und fliegt mit <strong>v = 30 m/s</strong>.<br>
+  a) Berechne den Impuls.<br>
+  b) Berechne die kinetische Energie.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 4.2 — Schüler auf dem Fahrrad <span class="badge-easy">einfach</span></div>
+  Ein Schüler (m = 50 kg) fährt mit <strong>18 km/h</strong>.<br>
+  a) Wandle die Geschwindigkeit in m/s um.<br>
+  b) Berechne die kinetische Energie.<br>
+  c) Berechne den Impuls.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 4.3 — LKW vs. Fahrrad <span class="badge-easy">einfach</span></div>
+  Ein LKW (m = 8000 kg) fährt mit 10 m/s. Ein Fahrradfahrer (m = 80 kg) fährt mit 10 m/s.<br>
+  a) Wer hat den größeren Impuls? Berechne und vergleiche.<br>
+  b) Wer hat die größere kinetische Energie? Berechne und vergleiche.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 4.4 — Wie ändern sich p und E<sub>kin</sub>? <span class="badge-easy">einfach</span></div>
+  Wie ändern sich Impuls p und kinetische Energie E<sub>kin</sub> eines Körpers, wenn man …<br>
+  a) … die Geschwindigkeit verdoppelt?<br>
+  b) … die Masse verdoppelt?<br>
+  c) … die Richtung der Geschwindigkeit umkehrt?<br>
+  Gib für jeden Fall an, wie sich p und E<sub>kin</sub> verändern (Faktor und/oder Vorzeichen).
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — Skript „Der Impuls" (Aufgabe 3)</div>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 4.5 — Auto auf der Autobahn D4 <span class="badge-easy">einfach</span></div>
+  Herr Sauer fährt mit seinem Auto (m = 1400 kg) auf der Autobahn D4 mit dem Tempolimit von <strong>100 km/h</strong>.<br>
+  a) Wandle die Geschwindigkeit in m/s um.<br>
+  b) Berechne den Impuls des Autos.<br>
+  c) Berechne die kinetische Energie.
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — Skript „Der Impuls" (Aufgabe 2)</div>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 4.6 — Kraftstoß auf einen Ball <span class="badge-medium">mittel</span></div>
+  Eine Kraft von <strong>F = 200 N</strong> wirkt <strong>0,5 s</strong> lang auf einen ruhenden Ball der Masse <strong>m = 0,4 kg</strong>.<br>
+  a) Welcher Impuls wird auf den Ball übertragen?<br>
+  b) Welche Geschwindigkeit hat der Ball danach?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 4.7 — Pistolenkugel im Holz <span class="badge-difficult">schwierig</span></div>
+  Eine Pistolenkugel der Masse <strong>m = 8 g</strong> hat eine Mündungsgeschwindigkeit von <strong>v = 400 m/s</strong>. Sie trifft auf einen Holzbalken und kommt nach <strong>5 cm</strong> Eindringtiefe zum Stehen.<br>
+  a) Berechne den Impuls und die kinetische Energie der Kugel.<br>
+  b) Welche durchschnittliche Bremskraft hat im Holzbalken auf die Kugel gewirkt?<br>
+  <em>Tipp: Die kinetische Energie wird vollständig durch die Bremskraft als Arbeit verbraucht — also W = F &middot; s = E<sub>kin</sub>.</em>
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- THEMA 5: DIAGRAMME ABLESEN -->
+<!-- ============================================ -->
+<section class="page" id="thema5" data-title="5. Diagramme ablesen" data-group="newton">
+<h1>Thema 5: Diagramme ablesen</h1>
+
+<div class="chapter-intro">
+Im s-t-Diagramm ist die <strong>Steigung</strong> = Geschwindigkeit. Im v-t-Diagramm ist die <strong>Steigung</strong> = Beschleunigung und die <strong>Fläche unter der Kurve</strong> = zurückgelegte Strecke. Bei einer Videoanalyse von Stößen werden die Geschwindigkeiten der Wagen direkt aus dem v-t-Diagramm abgelesen.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 5.1 — s-t-Diagramm interpretieren <span class="badge-easy">einfach</span></div>
+  Aus einem s-t-Diagramm liest man ab: In der ersten 4 s legt ein Wagen eine Strecke von 2 m zurück. In der nächsten 4 s legt er weitere 6 m zurück.<br>
+  a) Bewegt sich der Wagen gleichförmig oder beschleunigt? Begründe.<br>
+  b) Berechne die Durchschnittsgeschwindigkeit über die ganzen 8 Sekunden.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 5.2 — Strecke aus dem v-t-Diagramm <span class="badge-easy">einfach</span></div>
+  Im v-t-Diagramm ist eine Bewegung mit konstanter Geschwindigkeit von <strong>v = 4 m/s</strong> über <strong>6 Sekunden</strong> aufgetragen.<br>
+  a) Welche Form hat die Linie im Diagramm?<br>
+  b) Berechne die zurückgelegte Strecke (Tipp: Fläche unter der Kurve = Strecke).
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 5.3 — v-t-Diagramm beim Stoß (Videoanalyse) <span class="badge-medium">mittel</span></div>
+  Bei einer Videoanalyse zweier Wagen werden im v-t-Diagramm folgende Werte abgelesen:<br>
+  <strong>Vor dem Stoß:</strong> Wagen 1 (m₁ = 0,5 kg): v₁ = 1,2 m/s · Wagen 2 (m₂ = 0,5 kg): v₂ = 0 m/s<br>
+  <strong>Nach dem Stoß:</strong> v₁′ = 0 m/s · v₂′ = 1,2 m/s<br>
+  a) Welche Art von Stoß war es (qualitativ)?<br>
+  b) Prüfe rechnerisch, ob die Impulserhaltung gilt.
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — Skript „Stöße", Videoanalyse-Projekt</div>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 5.4 — Mehrphasen-v-t-Diagramm <span class="badge-difficult">schwierig</span></div>
+  Im v-t-Diagramm eines Wagens werden folgende Phasen abgelesen:<br>
+  &bull; <strong>Phase 1 (0 – 4 s):</strong> konstante Geschwindigkeit v = 5 m/s<br>
+  &bull; <strong>Phase 2 (4 – 7 s):</strong> linearer Anstieg von 5 m/s auf 11 m/s<br>
+  &bull; <strong>Phase 3 (7 – 12 s):</strong> konstant 11 m/s<br>
+  a) Berechne die Beschleunigung in Phase 2.<br>
+  b) Berechne die in jeder Phase zurückgelegte Strecke (Tipp: Fläche unter der Kurve).<br>
+  c) Wie groß ist die Gesamtstrecke nach 12 s?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 5.5 — v-t-Diagramm zweier Wagen <span class="badge-difficult">schwierig</span></div>
+  In einem Experiment werden zwei Wagen mit den Massen <strong>m<sub>1</sub> = 10 kg</strong> (durchgezogene Linie) und <strong>m<sub>2</sub> = 15 kg</strong> (gestrichelte Linie) auf einer Luftkissenbahn beobachtet. Aus dem v-t-Diagramm liest man ab:<br>
+  &bull; <strong>Wagen 1:</strong> vor dem Stoß +2,0 m/s · nach dem Stoß &minus;4,0 m/s<br>
+  &bull; <strong>Wagen 2:</strong> vor dem Stoß &minus;3,0 m/s · nach dem Stoß +1,0 m/s<br>
+  &bull; <strong>Stoßdauer:</strong> ca. 1 Sekunde (zwischen t = 1,5 s und t = 2,5 s)<br>
+  a) Lies aus dem Diagramm die Stoßdauer und die Geschwindigkeiten der Körper vor und nach dem Stoß ab.<br>
+  b) Zeige, dass beim Stoß die Impulserhaltung gilt.<br>
+  c) Zeige, dass beim Stoß die kinetische Energie erhalten ist.<br>
+  d) Welche Art von Stoß war es?
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — Klausur 2017 (Aufgabe 4)</div>
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- THEMA 6: ENERGIEERHALTUNG -->
+<!-- ============================================ -->
+<section class="page" id="thema6" data-title="6. Energieerhaltung" data-group="erhaltung">
+<h1>Thema 6: Energieerhaltung anwenden</h1>
+
+<div class="chapter-intro">
+In abgeschlossenen Systemen ohne Reibung gilt: <span class="formel-inline">E<sub>kin</sub> + E<sub>Lage</sub> = konstant</span>. Beim Fall aus der Höhe h: <span class="formel-inline">m · g · h = ½ · m · v²</span> — die Masse kürzt sich heraus und es folgt <span class="formel-inline">v = √(2 · g · h)</span>.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 6.1 — Stein fällt <span class="badge-easy">einfach</span></div>
+  Ein Stein (m = 0,2 kg) wird aus <strong>h = 3 m</strong> Höhe fallen gelassen (g = 9,81 m/s²).<br>
+  a) Welche Lageenergie hat der Stein zu Beginn (bezogen auf den Boden)?<br>
+  b) Mit welcher Geschwindigkeit kommt er am Boden an? (Nutze Energieerhaltung.)
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 6.2 — Achterbahn <span class="badge-easy">einfach</span></div>
+  Ein Achterbahn-Wagen (m = 500 kg) startet aus <strong>30 m Höhe</strong> mit Geschwindigkeit 0. Reibung wird vernachlässigt.<br>
+  a) Wie groß ist seine Lageenergie ganz oben?<br>
+  b) Welche Geschwindigkeit hat er am tiefsten Punkt (h = 0)?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 6.3 — Pendel <span class="badge-easy">einfach</span></div>
+  Ein Pendel mit der Masse <strong>m = 0,5 kg</strong> wird aus <strong>h = 0,1 m</strong> über dem tiefsten Punkt losgelassen.<br>
+  Welche maximale Geschwindigkeit erreicht das Pendel?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 6.4 — Skifahrer mit Schanze <span class="badge-difficult">schwierig</span></div>
+  Ein Skifahrer mit <strong>m = 70 kg</strong> startet auf einem Hang aus <strong>h&#8321; = 100 m</strong> Höhe mit der Geschwindigkeit 0. Am Hangfuß (h = 0) trifft er auf eine Schanze, die nach oben bis <strong>h&#8322; = 5 m</strong> über dem Hangfuß führt. Reibung und Luftwiderstand werden vernachlässigt (g = 9,81 m/s²).<br>
+  a) Mit welcher Geschwindigkeit erreicht der Skifahrer den Hangfuß?<br>
+  b) Mit welcher Geschwindigkeit verlässt er die Schanze an der Oberkante (h&#8322; = 5 m)?
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- THEMA 7: VOLLKOMMEN UNELASTISCHE STÖßE -->
+<!-- ============================================ -->
+<section class="page" id="thema7" data-title="7. Unelastische Stöße" data-group="erhaltung">
+<h1>Thema 7: Vollkommen unelastische Stöße</h1>
+
+<div class="chapter-intro">
+Beim vollkommen unelastischen Stoß bleiben die Körper nach dem Stoß zusammen und bewegen sich mit gemeinsamer Geschwindigkeit weiter. Der <strong>Impuls</strong> bleibt erhalten, die <strong>kinetische Energie nicht</strong>:<br>
+<span class="formel-inline">m<sub>1</sub> · v<sub>1</sub> + m<sub>2</sub> · v<sub>2</sub> = (m<sub>1</sub> + m<sub>2</sub>) · v′</span>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 7.1 — Wagen stößt auf Wagen <span class="badge-easy">einfach</span></div>
+  Ein Wagen (m₁ = 2 kg, v₁ = 3 m/s) stößt auf einen ruhenden Wagen (m₂ = 4 kg). Beide koppeln nach dem Stoß.<br>
+  Berechne die gemeinsame Geschwindigkeit nach dem Stoß.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 7.2 — Pfeil bohrt sich in Block <span class="badge-easy">einfach</span></div>
+  Ein Pfeil (m₁ = 0,05 kg) trifft mit <strong>v₁ = 80 m/s</strong> auf einen ruhenden Holzblock (m₂ = 1,95 kg) und bleibt darin stecken.<br>
+  Mit welcher Geschwindigkeit bewegt sich der Block mit dem steckenden Pfeil weiter?
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — AB 2026-04-13 „Übung Stöße" (Aufgabe 2b)</div>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 7.3 — Frontaler Stoß <span class="badge-medium">mittel</span></div>
+  Zwei Plastilinkugeln stoßen frontal aufeinander:<br>
+  Kugel 1: m₁ = 0,3 kg, v₁ = +4 m/s · Kugel 2: m₂ = 0,2 kg, v₂ = −2 m/s (entgegengesetzte Richtung)<br>
+  Berechne die gemeinsame Geschwindigkeit nach dem Stoß. In welche Richtung bewegt sich der Klumpen?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 7.4 — Geschwindigkeit suchen <span class="badge-medium">mittel</span></div>
+  Beim Stoß koppeln zwei Wagen aneinander.<br>
+  Vorher: m₁ = 1 kg mit unbekanntem v₁ trifft auf m₂ = 2 kg in Ruhe.<br>
+  Nachher: gemeinsame Geschwindigkeit v′ = 2 m/s.<br>
+  Berechne v₁.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 7.5 — Limousine fährt auf Auto auf <span class="badge-medium">mittel</span></div>
+  Eine Limousine (m<sub>1</sub> = 1,5 t) fährt mit <strong>150 km/h</strong> von hinten auf ein Auto (m<sub>2</sub> = 800 kg), das mit <strong>80 km/h</strong> in dieselbe Richtung fährt. Die Fahrzeuge verhaken sich.<br>
+  a) Rechne beide Geschwindigkeiten in m/s um.<br>
+  b) Berechne die gemeinsame Geschwindigkeit nach dem Aufprall.<br>
+  c) Berechne die kinetische Energie vor und nach dem Stoß.<br>
+  d) Wie viel Energie wurde in Wärme/Verformung umgewandelt?
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — AB 2026-04-13 „Übung Stöße" (Aufgabe 5)</div>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 7.6 — Peter im Ruderboot (Rückstoß) <span class="badge-medium">mittel</span></div>
+  Peter (m<sub>P</sub> = 80 kg) will von seinem Ruderboot (m<sub>B</sub> = 120 kg) an Land springen. Beim Absprung erreicht er eine horizontale Geschwindigkeit von <strong>v<sub>P</sub> = +2 m/s</strong> gegenüber dem Ufer.<br>
+  a) Erkläre kurz mit Hilfe der Impulserhaltung, welches Problem Peter beim Springen hat.<br>
+  b) Berechne die Geschwindigkeit, mit der sich das Boot direkt nach dem Absprung bewegt.<br>
+  c) Berechne die Geschwindigkeit, mit der sich Peter <em>vom Boot</em> entfernt.
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — AB 2026-03-29 „Vollkommen unelastischer Stoß" (Aufgaben 3 + 4)</div>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 7.7 — Gewehr-Rückstoß <span class="badge-medium">mittel</span></div>
+  Eine Kugel (m<sub>K</sub> = 10 g) verlässt ein Gewehr (m<sub>G</sub> = 4,0 kg) mit der Mündungsgeschwindigkeit <strong>v<sub>K</sub> = 400 m/s</strong>.<br>
+  a) Berechne die Rückstoßgeschwindigkeit des Gewehrs.<br>
+  b) Die Kugel trifft auf einen Holzblock (m<sub>H</sub> = 390 g) und bleibt darin stecken. Welche gemeinsame Geschwindigkeit haben Kugel und Block nach dem Aufprall?
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — AB 2026-04-13 „Übung Stöße" (Aufgabe 2)</div>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 7.8 — Energieverlust beim Aufprall <span class="badge-difficult">schwierig</span></div>
+  Ein Wagen (m&#8321; = 2 kg, v&#8321; = 5 m/s) stößt auf einen ruhenden Wagen (m&#8322; = 3 kg). Beide koppeln nach dem Stoß.<br>
+  a) Berechne die gemeinsame Geschwindigkeit nach dem Stoß.<br>
+  b) Berechne die kinetische Energie <strong>vor</strong> dem Stoß.<br>
+  c) Berechne die kinetische Energie <strong>nach</strong> dem Stoß.<br>
+  d) Welcher Anteil der ursprünglichen kinetischen Energie wurde in Wärme/Verformung umgewandelt? Gib das Ergebnis in Joule und in Prozent an.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 7.9 — Astronaut im All <span class="badge-difficult">schwierig</span></div>
+  Ein Astronaut hat mit seinem Raumanzug eine Gesamtmasse von <strong>m<sub>A</sub> = 150 kg</strong>. Er stößt sich vom ruhenden Raumschiff (m<sub>S</sub> = 2,5 t) ab und entfernt sich danach mit <strong>v<sub>A</sub> = 1,2 m/s</strong>.<br>
+  a) Berechne den Impuls des Astronauten nach dem Abstoßen.<br>
+  b) Welche Geschwindigkeitsänderung erfährt das Raumschiff durch den Abstoß?
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — Aufgabensammlung „Aufgaben Stöße" (Aufgabe 1)</div>
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- THEMA 8: VOLLKOMMEN ELASTISCHE STÖßE -->
+<!-- ============================================ -->
+<section class="page" id="thema8" data-title="8. Elastische Stöße" data-group="erhaltung">
+<h1>Thema 8: Vollkommen elastische Stöße</h1>
+
+<div class="chapter-intro">
+Beim vollkommen elastischen Stoß trennen sich die Körper nach dem Stoß. Sowohl <strong>Impuls</strong> als auch <strong>kinetische Energie</strong> sind erhalten. Die Geschwindigkeiten nach dem Stoß berechnest du mit den Formeln aus der Formelsammlung:<br>
+<span class="formel-inline">v<sub>1</sub>′ = ((m<sub>1</sub> − m<sub>2</sub>)·v<sub>1</sub> + 2·m<sub>2</sub>·v<sub>2</sub>) / (m<sub>1</sub> + m<sub>2</sub>)</span><br>
+<span class="formel-inline">v<sub>2</sub>′ = ((m<sub>2</sub> − m<sub>1</sub>)·v<sub>2</sub> + 2·m<sub>1</sub>·v<sub>1</sub>) / (m<sub>1</sub> + m<sub>2</sub>)</span>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 8.1 — Gleiche Massen (Newton-Pendel) <span class="badge-easy">einfach</span></div>
+  Eine Kugel (m₁ = 1 kg) trifft mit <strong>v₁ = 4 m/s</strong> elastisch auf eine ruhende Kugel (m₂ = 1 kg, v₂ = 0).<br>
+  Berechne die Geschwindigkeiten nach dem Stoß.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 8.2 — Schwere trifft leichte <span class="badge-medium">mittel</span></div>
+  Eine Kugel (m₁ = 2 kg) trifft mit <strong>v₁ = 5 m/s</strong> elastisch auf eine ruhende Kugel (m₂ = 0,5 kg, v₂ = 0).<br>
+  Berechne v₁′ und v₂′ nach dem Stoß.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 8.3 — Leichte trifft schwere <span class="badge-medium">mittel</span></div>
+  Eine Kugel (m₁ = 0,5 kg) trifft mit <strong>v₁ = 3 m/s</strong> elastisch auf eine ruhende Kugel (m₂ = 2 kg, v₂ = 0).<br>
+  Berechne v₁′ und v₂′ nach dem Stoß.<br>
+  In welche Richtung bewegt sich Kugel 1 nach dem Stoß? Erkläre kurz.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 8.4 — Frontaler elastischer Stoß <span class="badge-difficult">schwierig</span></div>
+  Eine Kugel (m&#8321; = 3 kg) bewegt sich mit <strong>v&#8321; = +4 m/s</strong> und trifft elastisch auf eine entgegenkommende Kugel (m&#8322; = 1 kg, v&#8322; = &minus;2 m/s).<br>
+  a) Berechne v&#8321;&prime; und v&#8322;&prime; mithilfe der Formeln aus der Formelsammlung.<br>
+  b) Prüfe rechnerisch, ob sowohl Impuls als auch kinetische Energie erhalten sind.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 8.5 — Eisenbahnwaggons aufeinander zu <span class="badge-difficult">schwierig</span></div>
+  Zwei Eisenbahnwaggons mit den Massen m<sub>1</sub> = 50 t und m<sub>2</sub> = 30 t fahren mit den Geschwindigkeiten v<sub>1</sub> = +3 km/h und v<sub>2</sub> = &minus;7 km/h aufeinander zu und stoßen <strong>vollkommen elastisch</strong> zusammen.<br>
+  Berechne die Geschwindigkeiten u<sub>1</sub> und u<sub>2</sub> der beiden Waggons nach dem Stoß (in km/h).
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — AB 2026-04-13 „Übung Stöße" (Aufgabe 4)</div>
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- THEMA 9: ERHALTUNGSSÄTZE NACHWEISEN -->
+<!-- ============================================ -->
+<section class="page" id="thema9" data-title="9. Erhaltung nachweisen" data-group="erhaltung">
+<h1>Thema 9: Erhaltungssätze nachweisen</h1>
+
+<div class="chapter-intro">
+Bei Stoßexperimenten musst du anhand gegebener Daten prüfen, ob Impulserhaltung und/oder Energieerhaltung gilt. Daraus erkennst du, ob es ein <strong>elastischer</strong> oder <strong>unelastischer</strong> Stoß war. Vorgehen: Berechne <span class="formel-inline">Σp</span> und <span class="formel-inline">ΣE<sub>kin</sub></span> jeweils vor und nach dem Stoß und vergleiche.
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 9.1 — Was gilt bei welchem Stoß? <span class="badge-easy">einfach</span></div>
+  Kreuze für jede Aussage an, welche Erhaltungsgrößen zutreffen (Mehrfachnennung möglich):
+  <table style="width:100%; margin-top:8px;">
+    <tr><th>Aussage</th><th>Energieerhaltung</th><th>Impulserhaltung</th></tr>
+    <tr><td>a) Bei <em>jedem</em> Stoß gilt …</td><td style="text-align:center;">&#9744;</td><td style="text-align:center;">&#9744;</td></tr>
+    <tr><td>b) Beim <em>vollkommen elastischen</em> Stoß gilt …</td><td style="text-align:center;">&#9744;</td><td style="text-align:center;">&#9744;</td></tr>
+    <tr><td>c) Beim <em>vollkommen inelastischen</em> Stoß gilt …</td><td style="text-align:center;">&#9744;</td><td style="text-align:center;">&#9744;</td></tr>
+  </table>
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — Klausur 2017 (Aufgabe 2 a–c)</div>
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 9.2 — Welcher Stoß? <span class="badge-medium">mittel</span></div>
+  Folgende Werte werden gemessen:<br>
+  <strong>Vor:</strong> m₁ = 0,4 kg, v₁ = 2 m/s · m₂ = 0,4 kg, v₂ = 0<br>
+  <strong>Nach:</strong> v₁′ = 0 m/s · v₂′ = 2 m/s<br>
+  a) Prüfe die Impulserhaltung.<br>
+  b) Prüfe die Energieerhaltung (kinetisch).<br>
+  c) Welche Art von Stoß war es?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 9.3 — Stoß mit gemeinsamer Geschwindigkeit <span class="badge-medium">mittel</span></div>
+  <strong>Vor:</strong> m₁ = 0,3 kg, v₁ = 5 m/s · m₂ = 0,2 kg, v₂ = 0<br>
+  <strong>Nach:</strong> beide Körper bewegen sich gemeinsam mit v′ = 3 m/s<br>
+  a) Prüfe die Impulserhaltung.<br>
+  b) Prüfe die Energieerhaltung.<br>
+  c) Welche Art von Stoß war es?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 9.4 — Stoß mit Rückprall <span class="badge-medium">mittel</span></div>
+  <strong>Vor:</strong> m₁ = 1 kg, v₁ = 3 m/s · m₂ = 2 kg, v₂ = 0<br>
+  <strong>Nach:</strong> v₁′ = −1 m/s (zurückgeprallt) · v₂′ = 2 m/s<br>
+  a) Prüfe die Impulserhaltung.<br>
+  b) Prüfe die Energieerhaltung.<br>
+  c) Welche Art von Stoß war es?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 9.5 — Unbekannte Geschwindigkeit <span class="badge-difficult">schwierig</span></div>
+  Bei einem Stoßexperiment werden folgende Werte gemessen:<br>
+  <strong>Vor dem Stoß:</strong> m&#8321; = 0,5 kg, v&#8321; = +6 m/s &middot; m&#8322; = 1 kg, v&#8322; = 0<br>
+  <strong>Nach dem Stoß:</strong> v&#8321;&prime; = &minus;2 m/s &middot; v&#8322;&prime; ist unbekannt<br>
+  a) Bestimme v&#8322;&prime; mithilfe der Impulserhaltung.<br>
+  b) Berechne die kinetische Energie vor und nach dem Stoß.<br>
+  c) Welche Art von Stoß war es?
+</div>
+
+<div class="box box-bsp">
+  <div class="box-title">Aufgabe 9.6 — LKW &amp; PKW frontal <span class="badge-difficult">schwierig</span></div>
+  Ein LKW (m<sub>L</sub> = 5,0 t) und ein PKW (m<sub>P</sub> = 1,5 t) stoßen frontal aufeinander. Beide fahren mit der zulässigen Höchstgeschwindigkeit von <strong>70 km/h</strong>.<br>
+  a) Welche Stoßart liegt am wahrscheinlichsten vor (elastisch oder inelastisch)? Begründe.<br>
+  b) Berechne die gemeinsame Geschwindigkeit nach dem Stoß (in m/s und km/h).<br>
+  c) Der Aufprall dauert ca. 0,1 s. Berechne die durchschnittliche Kraft, die auf den LKW-Fahrer (m ≈ 80 kg) wirkt.<br>
+  d) Berechne die durchschnittliche Kraft auf den PKW-Fahrer (m ≈ 80 kg).<br>
+  e) Begründe anhand deiner Ergebnisse, warum der Fahrer des Kleinwagens einem höheren Verletzungsrisiko ausgesetzt ist.
+  <div class="aufgabe-quelle">Inspiriert von: M. Sauer — Klausur 2017 (Aufgabe 3)</div>
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- LÖSUNGEN -->
+<!-- ============================================ -->
+<section class="page" id="loesungen" data-title="Lösungen" data-group="loesungen">
+<h1>Lösungen</h1>
+
+<div class="chapter-intro">
+Hier findest du die Lösungswege und Ergebnisse zu allen Aufgaben. Versuche immer erst selbst zu rechnen, bevor du nachschaust.
+</div>
+
+<h2>Thema 1 — Gleichförmige Bewegung</h2>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 1.1</div>
+  a) <span class="formel-inline">v = 72 km/h ÷ 3,6 = 20 m/s</span><br>
+  b) Zeit umrechnen: 5 min = 300 s. Strecke: <span class="formel-inline">s = v · t = 20 m/s · 300 s = 6000 m = 6 km</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 1.2</div>
+  a) <span class="formel-inline">v = s/t = 540 km / 4,5 h = 120 km/h</span><br>
+  b) <span class="formel-inline">120 km/h ÷ 3,6 ≈ 33,3 m/s</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 1.3</div>
+  Geschwindigkeitsdifferenz: <span class="formel-inline">Δv = 5 − 4 = 1 m/s</span><br>
+  Abstand nach 30 s: <span class="formel-inline">Δs = Δv · t = 1 · 30 = 30 m</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 1.4</div>
+  Sei t die Zeit ab Start von Auto A in Stunden.<br>
+  Ort von Auto A (von Stuttgart): <span class="formel-inline">s<sub>A</sub> = 100 &middot; t</span><br>
+  Auto B startet 0,5 h später in München (220 km) und fährt entgegen: <span class="formel-inline">s<sub>B</sub> = 220 &minus; 110 &middot; (t &minus; 0,5)</span> für t &ge; 0,5<br>
+  Treffen, wenn s<sub>A</sub> = s<sub>B</sub>:<br>
+  <span class="formel-inline">100 &middot; t = 220 &minus; 110 &middot; (t &minus; 0,5) = 220 &minus; 110 &middot; t + 55 = 275 &minus; 110 &middot; t</span><br>
+  &rarr; <span class="formel-inline">210 &middot; t = 275</span> &rarr; <strong>t &asymp; 1,31 h</strong> (ca. 1 h 19 min)<br>
+  Position: <span class="formel-inline">s<sub>A</sub> = 100 &middot; 1,31 &asymp; 131 km</span> von Stuttgart entfernt.
+</div>
+
+
+<h2>Thema 2 — Gleichmäßig beschleunigte Bewegung</h2>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 2.1</div>
+  a) <span class="formel-inline">v = a · t = 3 · 8 = 24 m/s ≈ 86,4 km/h</span><br>
+  b) <span class="formel-inline">s = ½ · a · t² = ½ · 3 · 64 = 96 m</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 2.2</div>
+  a) <span class="formel-inline">a = Δv/Δt = (0 − 8)/4 = −2 m/s²</span> (Verzögerung 2 m/s²)<br>
+  b) Bei gleichmäßiger Verzögerung mit Endgeschwindigkeit 0: <span class="formel-inline">s = ½ · v<sub>0</sub> · t = ½ · 8 · 4 = 16 m</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 2.3</div>
+  a) Aus <span class="formel-inline">s = ½ · g · t²</span> folgt <span class="formel-inline">t = √(2s/g) = √(2·5/9,81) ≈ √1,019 ≈ 1,01 s</span><br>
+  b) <span class="formel-inline">v = g · t = 9,81 · 1,01 ≈ 9,9 m/s</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 2.4</div>
+  a) <span class="formel-inline">v<sub>1</sub> = a &middot; t = 4 &middot; 5 = 20 m/s</span><br>
+  b) Phase 3: aus v = 20 m/s mit |a| = 2,5 m/s² bis 0. <span class="formel-inline">t<sub>3</sub> = 20 / 2,5 = 8 s</span><br>
+  c) Strecken pro Phase:<br>
+  Phase 1: <span class="formel-inline">s<sub>1</sub> = ½ &middot; 4 &middot; 5² = 50 m</span><br>
+  Phase 2: <span class="formel-inline">s<sub>2</sub> = v &middot; t = 20 &middot; 10 = 200 m</span><br>
+  Phase 3: <span class="formel-inline">s<sub>3</sub> = ½ &middot; v &middot; t = ½ &middot; 20 &middot; 8 = 80 m</span><br>
+  <strong>Gesamtstrecke: 50 + 200 + 80 = 330 m</strong>
+</div>
+
+
+<h2>Thema 3 — Newton'sche Gesetze</h2>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 3.1</div>
+  Ohne Festhalten wirkt auf dich keine bremsende Kraft. Nach dem <strong>Trägheitsgesetz</strong> behältst du deinen Bewegungszustand bei und bewegst dich mit der ursprünglichen Geschwindigkeit weiter — also nach vorne, weil der Bus unter dir bremst. Du fliegst also relativ zum Bus nach vorne.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 3.2</div>
+  Aus <span class="formel-inline">F = m · a</span> folgt <span class="formel-inline">a = F/m = 60/20 = 3 m/s²</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 3.3</div>
+  Beim Rudern drückt der Ruderer das Wasser nach hinten (Kraft des Ruderers auf das Wasser). Nach dem <strong>Wechselwirkungsgesetz</strong> übt das Wasser eine gleich große, entgegengesetzt gerichtete Kraft auf das Ruder (und damit auf das Boot) aus — diese zeigt nach vorne und beschleunigt das Boot.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 3.4</div>
+  a) Die <strong>Trägheit</strong> ist die Eigenschaft eines Körpers, seinen Bewegungszustand (Ruhe oder gleichförmige geradlinige Bewegung) beibehalten zu wollen, solange keine resultierende Kraft auf ihn wirkt. Je größer die Masse eines Körpers, desto träger ist er.<br>
+  b) Beispiel Auto: Beim plötzlichen Bremsen werden die Insassen ohne Sicherheitsgurt nach vorne geschleudert. Sie behalten gemäß dem Trägheitsgesetz ihre ursprüngliche Geschwindigkeit bei, während das Auto bremst — sie bewegen sich also relativ zum Auto nach vorne.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 3.5</div>
+  a) <span class="formel-inline">a = Δv/Δt = 20/8 = 2,5 m/s²</span><br>
+  b) <span class="formel-inline">F = m · a = 1200 · 2,5 = 3000 N</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 3.6</div>
+  a) <span class="formel-inline">F<sub>G</sub> = m &middot; g = 60 &middot; 9,81 &asymp; 588,6 N</span> (nach unten)<br>
+  b) Aus dem 2. Newton: <span class="formel-inline">F<sub>res</sub> = m &middot; a = 60 &middot; 2 = 120 N</span> (nach oben)<br>
+  c) Auf die Person wirken zwei Kräfte: F<sub>G</sub> nach unten und Normalkraft F<sub>N</sub> des Bodens nach oben. Es gilt <span class="formel-inline">F<sub>res</sub> = F<sub>N</sub> &minus; F<sub>G</sub></span>, also <span class="formel-inline">F<sub>N</sub> = F<sub>res</sub> + F<sub>G</sub> = 120 + 588,6 &asymp; 708,6 N</span>.<br>
+  Die Normalkraft (= Kraft, mit der die Person den Boden drückt — 3. Newton) ist also größer als die Gewichtskraft. Im Aufzug fühlt sich die Person dadurch <em>schwerer</em>.
+</div>
+
+
+<h2>Thema 4 — Größen berechnen</h2>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 4.1</div>
+  Masse umrechnen: m = 60 g = 0,06 kg<br>
+  a) <span class="formel-inline">p = m · v = 0,06 · 30 = 1,8 kg·m/s</span><br>
+  b) <span class="formel-inline">E<sub>kin</sub> = ½ · m · v² = ½ · 0,06 · 900 = 27 J</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 4.2</div>
+  a) <span class="formel-inline">v = 18 / 3,6 = 5 m/s</span><br>
+  b) <span class="formel-inline">E<sub>kin</sub> = ½ · 50 · 25 = 625 J</span><br>
+  c) <span class="formel-inline">p = 50 · 5 = 250 kg·m/s</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 4.3</div>
+  a) Impulse: LKW p = 8000 · 10 = 80 000 kg·m/s · Fahrrad p = 80 · 10 = 800 kg·m/s.<br>
+  Der LKW hat den 100-fach größeren Impuls.<br>
+  b) Energien: LKW <span class="formel-inline">E<sub>kin</sub> = ½ · 8000 · 100 = 400 000 J</span> · Fahrrad <span class="formel-inline">E<sub>kin</sub> = ½ · 80 · 100 = 4 000 J</span>.<br>
+  Der LKW hat ebenfalls die 100-fach größere kinetische Energie.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 4.4</div>
+  Aus den Formeln <span class="formel-inline">p = m &middot; v</span> und <span class="formel-inline">E<sub>kin</sub> = ½ &middot; m &middot; v²</span> folgt:<br>
+  a) v verdoppelt: <strong>p verdoppelt sich</strong> (×2). <strong>E<sub>kin</sub> vervierfacht sich</strong> (×4, wegen v²).<br>
+  b) m verdoppelt: <strong>p verdoppelt sich</strong> (×2). <strong>E<sub>kin</sub> verdoppelt sich</strong> (×2).<br>
+  c) Richtung umgekehrt: <strong>p wechselt das Vorzeichen</strong> (&minus;p, denn v ist Vektor). <strong>E<sub>kin</sub> bleibt unverändert</strong> (denn v² ist immer positiv).
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 4.5</div>
+  a) <span class="formel-inline">v = 100 / 3,6 &asymp; 27,8 m/s</span><br>
+  b) <span class="formel-inline">p = m &middot; v = 1400 &middot; 27,8 &asymp; 38 920 kg&middot;m/s</span><br>
+  c) <span class="formel-inline">E<sub>kin</sub> = ½ &middot; m &middot; v² = ½ &middot; 1400 &middot; 27,8² &asymp; 540 988 J &asymp; 541 kJ</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 4.6</div>
+  a) <span class="formel-inline">Δp = F · Δt = 200 · 0,5 = 100 kg·m/s</span><br>
+  b) Da der Ball aus der Ruhe startet: <span class="formel-inline">p = m · v</span>, also <span class="formel-inline">v = p/m = 100/0,4 = 250 m/s</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 4.7</div>
+  Masse umrechnen: m = 8 g = 0,008 kg.<br>
+  a) <span class="formel-inline">p = m &middot; v = 0,008 &middot; 400 = 3,2 kg&middot;m/s</span><br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">E<sub>kin</sub> = ½ &middot; m &middot; v² = ½ &middot; 0,008 &middot; 160 000 = 640 J</span><br>
+  b) s = 5 cm = 0,05 m. Aus <span class="formel-inline">W = F &middot; s = E<sub>kin</sub></span> folgt:<br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">F = E<sub>kin</sub> / s = 640 / 0,05 = 12 800 N &asymp; 12,8 kN</span>
+</div>
+
+
+<h2>Thema 5 — Diagramme ablesen</h2>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 5.1</div>
+  a) Im 1. Abschnitt: 2 m in 4 s → mittlere Geschwindigkeit <span class="formel-inline">v = 0,5 m/s</span>.<br>
+  Im 2. Abschnitt: 6 m in 4 s → mittlere Geschwindigkeit <span class="formel-inline">v = 1,5 m/s</span>.<br>
+  Die mittleren Geschwindigkeiten in den beiden Abschnitten sind unterschiedlich — die Bewegung ist also <strong>nicht gleichförmig</strong>. Der Wagen ist im 2. Abschnitt schneller als im 1. (entweder weil er kontinuierlich beschleunigt wird, oder weil die Geschwindigkeit abschnittsweise unterschiedlich ist).<br>
+  b) Gesamtstrecke 8 m in 8 s → <span class="formel-inline">v<sub>Durchschnitt</sub> = 1 m/s</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 5.2</div>
+  a) Bei konstanter Geschwindigkeit ist die Linie im v-t-Diagramm eine <strong>waagerechte Linie</strong> auf Höhe v = 4 m/s.<br>
+  b) Fläche = Rechteck mit Höhe 4 m/s und Breite 6 s → <span class="formel-inline">s = 4 · 6 = 24 m</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 5.3</div>
+  a) Da die Wagen gleiche Masse haben und Wagen 1 nach dem Stoß steht und Wagen 2 mit der ursprünglichen Geschwindigkeit weiterfährt, handelt es sich um einen <strong>vollkommen elastischen Stoß bei gleichen Massen</strong> — hier tauschen die Wagen ihre Geschwindigkeit.<br>
+  b) Vorher: <span class="formel-inline">p<sub>vor</sub> = 0,5·1,2 + 0,5·0 = 0,6 kg·m/s</span><br>
+  Nachher: <span class="formel-inline">p<sub>nach</sub> = 0,5·0 + 0,5·1,2 = 0,6 kg·m/s</span><br>
+  Impulserhaltung gilt — beide Werte gleich.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 5.4</div>
+  a) Phase 2: <span class="formel-inline">a = &Delta;v / &Delta;t = (11 &minus; 5) / 3 = 2 m/s²</span><br>
+  b) Strecken (Flächen unter der Kurve):<br>
+  Phase 1 (Rechteck): <span class="formel-inline">s<sub>1</sub> = 5 &middot; 4 = 20 m</span><br>
+  Phase 2 (Trapez): <span class="formel-inline">s<sub>2</sub> = ½ &middot; (5 + 11) &middot; 3 = 24 m</span><br>
+  Phase 3 (Rechteck): <span class="formel-inline">s<sub>3</sub> = 11 &middot; 5 = 55 m</span><br>
+  c) <strong>Gesamtstrecke: 20 + 24 + 55 = 99 m</strong>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 5.5</div>
+  a) Stoßdauer: ca. 1 s (zwischen t = 1,5 s und t = 2,5 s).<br>
+  &nbsp;&nbsp;&nbsp;Wagen 1: v<sub>1</sub> = +2 m/s &rarr; v<sub>1</sub>&prime; = &minus;4 m/s · Wagen 2: v<sub>2</sub> = &minus;3 m/s &rarr; v<sub>2</sub>&prime; = +1 m/s.<br>
+  b) <span class="formel-inline">p<sub>vor</sub> = 10 &middot; 2 + 15 &middot; (&minus;3) = 20 &minus; 45 = &minus;25 kg&middot;m/s</span><br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">p<sub>nach</sub> = 10 &middot; (&minus;4) + 15 &middot; 1 = &minus;40 + 15 = &minus;25 kg&middot;m/s</span> &check; <strong>Impuls erhalten.</strong><br>
+  c) <span class="formel-inline">E<sub>vor</sub> = ½ &middot; 10 &middot; 4 + ½ &middot; 15 &middot; 9 = 20 + 67,5 = 87,5 J</span><br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">E<sub>nach</sub> = ½ &middot; 10 &middot; 16 + ½ &middot; 15 &middot; 1 = 80 + 7,5 = 87,5 J</span> &check; <strong>Energie erhalten.</strong><br>
+  d) Beide Größen erhalten &rarr; <strong>vollkommen elastischer Stoß</strong>.
+</div>
+
+
+<h2>Thema 6 — Energieerhaltung</h2>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 6.1</div>
+  a) <span class="formel-inline">E<sub>Lage</sub> = m · g · h = 0,2 · 9,81 · 3 ≈ 5,89 J</span><br>
+  b) Energieerhaltung: <span class="formel-inline">m · g · h = ½ · m · v²</span> → <span class="formel-inline">v = √(2·g·h) = √(2·9,81·3) ≈ 7,67 m/s</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 6.2</div>
+  a) <span class="formel-inline">E<sub>Lage</sub> = m · g · h = 500 · 9,81 · 30 = 147 150 J ≈ 147 kJ</span><br>
+  b) <span class="formel-inline">v = √(2·g·h) = √(2·9,81·30) ≈ √588,6 ≈ 24,3 m/s ≈ 87,3 km/h</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 6.3</div>
+  Die Masse kürzt sich heraus: <span class="formel-inline">v = √(2·g·h) = √(2·9,81·0,1) ≈ 1,4 m/s</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 6.4</div>
+  a) Energieerhaltung: gesamte Lageenergie wird in kin. Energie umgewandelt.<br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">v<sub>1</sub> = &radic;(2 &middot; g &middot; h<sub>1</sub>) = &radic;(2 &middot; 9,81 &middot; 100) &asymp; 44,3 m/s</span> (&asymp; 159 km/h)<br>
+  b) Vom Hangfuß bis zur Schanzenkante muss er Höhe h<sub>2</sub> = 5 m gewinnen. Energieerhaltung:<br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">½ &middot; m &middot; v<sub>1</sub>² = ½ &middot; m &middot; v<sub>2</sub>² + m &middot; g &middot; h<sub>2</sub></span><br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">v<sub>2</sub> = &radic;(v<sub>1</sub>² &minus; 2 &middot; g &middot; h<sub>2</sub>) &asymp; &radic;(1962 &minus; 98,1) &asymp; 43,2 m/s</span> (&asymp; 155 km/h)<br>
+  Alternativ direkt: <span class="formel-inline">v<sub>2</sub> = &radic;(2 &middot; g &middot; (h<sub>1</sub> &minus; h<sub>2</sub>)) = &radic;(2 &middot; 9,81 &middot; 95) &asymp; 43,2 m/s</span>
+</div>
+
+
+<h2>Thema 7 — Vollkommen unelastische Stöße</h2>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 7.1</div>
+  Impulserhaltung: <span class="formel-inline">m<sub>1</sub>·v<sub>1</sub> + m<sub>2</sub>·v<sub>2</sub> = (m<sub>1</sub>+m<sub>2</sub>)·v′</span><br>
+  <span class="formel-inline">2·3 + 4·0 = (2+4)·v′</span> → <span class="formel-inline">6 = 6·v′</span> → <span class="formel-inline">v′ = 1 m/s</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 7.2</div>
+  <span class="formel-inline">0,05·80 + 1,95·0 = (0,05+1,95)·v′</span> → <span class="formel-inline">4 = 2·v′</span> → <span class="formel-inline">v′ = 2 m/s</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 7.3</div>
+  <span class="formel-inline">0,3·4 + 0,2·(−2) = (0,3+0,2)·v′</span> → <span class="formel-inline">1,2 − 0,4 = 0,5·v′</span> → <span class="formel-inline">0,8 = 0,5·v′</span> → <span class="formel-inline">v′ = 1,6 m/s</span><br>
+  Der Klumpen bewegt sich in die ursprüngliche Richtung von Kugel 1 (positives Vorzeichen).
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 7.4</div>
+  <span class="formel-inline">m<sub>1</sub>·v<sub>1</sub> + 0 = (m<sub>1</sub>+m<sub>2</sub>)·v′</span> → <span class="formel-inline">1·v<sub>1</sub> = 3·2</span> → <span class="formel-inline">v<sub>1</sub> = 6 m/s</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 7.5</div>
+  a) <span class="formel-inline">v<sub>1</sub> = 150 / 3,6 &asymp; 41,67 m/s</span> · <span class="formel-inline">v<sub>2</sub> = 80 / 3,6 &asymp; 22,22 m/s</span><br>
+  b) Impulserhaltung: <span class="formel-inline">v&prime; = (1500 &middot; 41,67 + 800 &middot; 22,22) / 2300 = 80 278 / 2300 &asymp; 34,9 m/s &asymp; 125,6 km/h</span><br>
+  c) <span class="formel-inline">E<sub>vor</sub> = ½ &middot; 1500 &middot; 41,67² + ½ &middot; 800 &middot; 22,22² &asymp; 1 302 256 + 197 530 &asymp; 1,50 MJ</span><br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">E<sub>nach</sub> = ½ &middot; 2300 &middot; 34,9² &asymp; 1 401 311 J &asymp; 1,40 MJ</span><br>
+  d) Energieverlust: <span class="formel-inline">&Delta;E &asymp; 0,10 MJ &asymp; 100 kJ</span> wurden in Wärme und Verformung umgewandelt (≈ 6,7 % der Anfangsenergie).
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 7.6</div>
+  a) Vor dem Absprung ruhen Peter und Boot &rarr; Gesamtimpuls = 0. Nach Impulserhaltung muss auch <em>nach</em> dem Absprung Σp = 0 gelten. Springt Peter nach vorn, muss das Boot zwangsläufig nach hinten zurückweichen — Peter erreicht in Wirklichkeit weniger Geschwindigkeit gegenüber dem Ufer als geplant. Das Boot rutscht ihm beim Absprung „weg".<br>
+  b) <span class="formel-inline">0 = m<sub>P</sub> &middot; v<sub>P</sub> + m<sub>B</sub> &middot; v<sub>B</sub></span> &rarr; <span class="formel-inline">v<sub>B</sub> = &minus;(80 &middot; 2) / 120 &asymp; &minus;1,33 m/s</span> (Boot bewegt sich nach hinten).<br>
+  c) Peter entfernt sich vom Boot mit der Relativgeschwindigkeit <span class="formel-inline">v<sub>rel</sub> = v<sub>P</sub> &minus; v<sub>B</sub> = 2 &minus; (&minus;1,33) &asymp; 3,33 m/s</span>.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 7.7</div>
+  a) Vor dem Schuss ruht alles &rarr; p<sub>vor</sub> = 0. Nach Impulserhaltung gilt:<br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">0 = m<sub>K</sub> &middot; v<sub>K</sub> + m<sub>G</sub> &middot; v<sub>G</sub></span> &rarr; <span class="formel-inline">v<sub>G</sub> = &minus;(0,01 &middot; 400) / 4 = &minus;1 m/s</span><br>
+  &nbsp;&nbsp;&nbsp;Das Gewehr stößt mit <strong>1 m/s</strong> nach hinten zurück.<br>
+  b) Inelastischer Stoß Kugel + Holzblock: <span class="formel-inline">m<sub>K</sub> &middot; v<sub>K</sub> + m<sub>H</sub> &middot; 0 = (m<sub>K</sub> + m<sub>H</sub>) &middot; v&prime;</span><br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">v&prime; = (0,01 &middot; 400) / (0,01 + 0,39) = 4 / 0,4 = 10 m/s</span>
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 7.8</div>
+  a) Impulserhaltung: <span class="formel-inline">2 &middot; 5 + 3 &middot; 0 = (2 + 3) &middot; v&prime;</span> &rarr; <strong>v&prime; = 2 m/s</strong><br>
+  b) <span class="formel-inline">E<sub>vor</sub> = ½ &middot; 2 &middot; 25 = 25 J</span><br>
+  c) <span class="formel-inline">E<sub>nach</sub> = ½ &middot; 5 &middot; 4 = 10 J</span><br>
+  d) Energieverlust: <span class="formel-inline">&Delta;E = 25 &minus; 10 = 15 J</span> wurden in Wärme und Verformung umgewandelt.<br>
+  Prozentual: <span class="formel-inline">15 / 25 = 0,6 = 60 %</span> der ursprünglichen kin. Energie sind verloren.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 7.9</div>
+  a) <span class="formel-inline">p<sub>A</sub> = m<sub>A</sub> &middot; v<sub>A</sub> = 150 &middot; 1,2 = 180 kg&middot;m/s</span><br>
+  b) Vor dem Abstoßen war alles in Ruhe (p<sub>ges</sub> = 0). Impulserhaltung: <span class="formel-inline">p<sub>S</sub> = &minus;p<sub>A</sub> = &minus;180 kg&middot;m/s</span><br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">&Delta;v<sub>S</sub> = p<sub>S</sub> / m<sub>S</sub> = &minus;180 / 2500 = &minus;0,072 m/s = &minus;7,2 cm/s</span><br>
+  &nbsp;&nbsp;&nbsp;Das Raumschiff erfährt eine Geschwindigkeitsänderung von 7,2 cm/s in die entgegengesetzte Richtung.
+</div>
+
+
+<h2>Thema 8 — Vollkommen elastische Stöße</h2>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 8.1</div>
+  Bei gleichen Massen tauschen die Kugeln ihre Geschwindigkeiten:<br>
+  <span class="formel-inline">v<sub>1</sub>′ = ((1−1)·4 + 2·1·0)/(1+1) = 0</span><br>
+  <span class="formel-inline">v<sub>2</sub>′ = ((1−1)·0 + 2·1·4)/(1+1) = 4 m/s</span><br>
+  Kugel 1 bleibt stehen, Kugel 2 fliegt mit 4 m/s weiter.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 8.2</div>
+  <span class="formel-inline">v<sub>1</sub>′ = ((2−0,5)·5 + 2·0,5·0)/(2+0,5) = 7,5/2,5 = 3 m/s</span><br>
+  <span class="formel-inline">v<sub>2</sub>′ = ((0,5−2)·0 + 2·2·5)/(2,5) = 20/2,5 = 8 m/s</span><br>
+  Beide bewegen sich nach dem Stoß in die ursprüngliche Richtung (positiv).
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 8.3</div>
+  <span class="formel-inline">v<sub>1</sub>′ = ((0,5−2)·3 + 2·2·0)/(0,5+2) = −4,5/2,5 = −1,8 m/s</span><br>
+  <span class="formel-inline">v<sub>2</sub>′ = ((2−0,5)·0 + 2·0,5·3)/(2,5) = 3/2,5 = 1,2 m/s</span><br>
+  Kugel 1 prallt zurück (negatives Vorzeichen) — das passiert immer, wenn eine leichte Kugel auf eine ruhende, schwere Kugel trifft.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 8.4</div>
+  a) <span class="formel-inline">v<sub>1</sub>&prime; = ((3 &minus; 1) &middot; 4 + 2 &middot; 1 &middot; (&minus;2)) / (3 + 1) = (8 &minus; 4) / 4 = 1 m/s</span><br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">v<sub>2</sub>&prime; = ((1 &minus; 3) &middot; (&minus;2) + 2 &middot; 3 &middot; 4) / (3 + 1) = (4 + 24) / 4 = 7 m/s</span><br>
+  b) Impuls: <span class="formel-inline">p<sub>vor</sub> = 3 &middot; 4 + 1 &middot; (&minus;2) = 10 kg&middot;m/s</span> · <span class="formel-inline">p<sub>nach</sub> = 3 &middot; 1 + 1 &middot; 7 = 10 kg&middot;m/s</span> &check;<br>
+  Energie: <span class="formel-inline">E<sub>vor</sub> = ½ &middot; 3 &middot; 16 + ½ &middot; 1 &middot; 4 = 26 J</span> · <span class="formel-inline">E<sub>nach</sub> = ½ &middot; 3 &middot; 1 + ½ &middot; 1 &middot; 49 = 26 J</span> &check;<br>
+  Beide Größen sind erhalten — die Anwendung der Formeln war also korrekt.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 8.5</div>
+  Mit den Formeln aus der Formelsammlung (Massen in t, Geschwindigkeiten in km/h — Einheiten kürzen sich):<br>
+  <span class="formel-inline">u<sub>1</sub> = ((50 &minus; 30) &middot; 3 + 2 &middot; 30 &middot; (&minus;7)) / (50 + 30) = (60 &minus; 420) / 80 = &minus;4,5 km/h</span><br>
+  <span class="formel-inline">u<sub>2</sub> = ((30 &minus; 50) &middot; (&minus;7) + 2 &middot; 50 &middot; 3) / 80 = (140 + 300) / 80 = +5,5 km/h</span><br>
+  Waggon 1 (50 t) prallt zurück und fährt mit <strong>4,5 km/h rückwärts</strong>, Waggon 2 (30 t) fährt mit <strong>5,5 km/h vorwärts</strong>. Die kleinere Masse erfährt die größere Geschwindigkeitsänderung — das ist beim elastischen Stoß typisch.
+</div>
+
+
+<h2>Thema 9 — Erhaltungssätze nachweisen</h2>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 9.1</div>
+  a) Bei <em>jedem</em> Stoß gilt nur die <strong>Impulserhaltung</strong>. Die kinetische Energie kann teilweise in Wärme/Verformung umgewandelt werden.<br>
+  b) Beim <em>vollkommen elastischen</em> Stoß gelten <strong>beide</strong>: Energie- UND Impulserhaltung.<br>
+  c) Beim <em>vollkommen inelastischen</em> Stoß gilt nur die <strong>Impulserhaltung</strong>. Ein Teil der kinetischen Energie wird in Wärme und Verformung umgewandelt.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 9.2</div>
+  a) Impuls: <span class="formel-inline">p<sub>vor</sub> = 0,4·2 + 0 = 0,8 kg·m/s</span> · <span class="formel-inline">p<sub>nach</sub> = 0 + 0,4·2 = 0,8 kg·m/s</span> → <strong>Impuls erhalten</strong><br>
+  b) Energie: <span class="formel-inline">E<sub>vor</sub> = ½·0,4·4 = 0,8 J</span> · <span class="formel-inline">E<sub>nach</sub> = ½·0,4·4 = 0,8 J</span> → <strong>Energie erhalten</strong><br>
+  c) Beide Größen erhalten und Körper trennen sich → <strong>vollkommen elastischer Stoß</strong>.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 9.3</div>
+  a) Impuls: <span class="formel-inline">p<sub>vor</sub> = 0,3·5 + 0 = 1,5 kg·m/s</span> · <span class="formel-inline">p<sub>nach</sub> = (0,3+0,2)·3 = 1,5 kg·m/s</span> → <strong>Impuls erhalten</strong><br>
+  b) Energie: <span class="formel-inline">E<sub>vor</sub> = ½·0,3·25 = 3,75 J</span> · <span class="formel-inline">E<sub>nach</sub> = ½·0,5·9 = 2,25 J</span> → <strong>NICHT erhalten</strong> (1,5 J in Wärme/Verformung umgewandelt)<br>
+  c) Körper kleben zusammen → <strong>vollkommen unelastischer Stoß</strong>.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 9.4</div>
+  a) Impuls: <span class="formel-inline">p<sub>vor</sub> = 1·3 + 0 = 3 kg·m/s</span> · <span class="formel-inline">p<sub>nach</sub> = 1·(−1) + 2·2 = 3 kg·m/s</span> → <strong>Impuls erhalten</strong><br>
+  b) Energie: <span class="formel-inline">E<sub>vor</sub> = ½·1·9 = 4,5 J</span> · <span class="formel-inline">E<sub>nach</sub> = ½·1·1 + ½·2·4 = 0,5 + 4 = 4,5 J</span> → <strong>Energie erhalten</strong><br>
+  c) Beide erhalten → <strong>vollkommen elastischer Stoß</strong>.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 9.5</div>
+  a) Impulserhaltung: <span class="formel-inline">0,5 &middot; 6 + 1 &middot; 0 = 0,5 &middot; (&minus;2) + 1 &middot; v<sub>2</sub>&prime;</span><br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">3 = &minus;1 + v<sub>2</sub>&prime;</span> &rarr; <strong>v<sub>2</sub>&prime; = 4 m/s</strong><br>
+  b) <span class="formel-inline">E<sub>vor</sub> = ½ &middot; 0,5 &middot; 36 + 0 = 9 J</span><br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">E<sub>nach</sub> = ½ &middot; 0,5 &middot; 4 + ½ &middot; 1 &middot; 16 = 1 + 8 = 9 J</span><br>
+  c) Impuls und Energie sind beide erhalten &rarr; <strong>vollkommen elastischer Stoß</strong>.
+</div>
+
+<div class="box box-zus">
+  <div class="box-title">Lösung 9.6</div>
+  a) Bei einem realen Frontalcrash verkeilen sich die Fahrzeuge in der Regel ineinander &rarr; <strong>vollkommen inelastischer Stoß</strong>.<br>
+  b) v<sub>L</sub> = +70 km/h &asymp; +19,44 m/s · v<sub>P</sub> = &minus;70 km/h &asymp; &minus;19,44 m/s.<br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">v&prime; = (5000 &middot; 19,44 + 1500 &middot; (&minus;19,44)) / 6500 &asymp; (97 222 &minus; 29 167) / 6500 &asymp; +10,47 m/s &asymp; +37,7 km/h</span><br>
+  &nbsp;&nbsp;&nbsp;Beide Fahrzeuge fahren also nach dem Stoß gemeinsam mit ca. 37,7 km/h in die ursprüngliche Fahrtrichtung des LKW.<br>
+  c) LKW-Fahrer: Geschwindigkeitsänderung <span class="formel-inline">&Delta;v<sub>L</sub> = 19,44 &minus; 10,47 &asymp; 8,97 m/s</span>.<br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">F<sub>L</sub> = m &middot; &Delta;v / &Delta;t = 80 &middot; 8,97 / 0,1 &asymp; 7180 N</span> (≈ 7,2 kN)<br>
+  d) PKW-Fahrer: Geschwindigkeitsänderung <span class="formel-inline">&Delta;v<sub>P</sub> = 19,44 &minus; (&minus;10,47) &asymp; 29,91 m/s</span> (Fahrzeug wird umgekehrt!).<br>
+  &nbsp;&nbsp;&nbsp;<span class="formel-inline">F<sub>P</sub> = 80 &middot; 29,91 / 0,1 &asymp; 23 930 N</span> (≈ 24 kN)<br>
+  e) Der PKW-Fahrer erfährt eine etwa <strong>3,3-mal so große Kraft</strong> wie der LKW-Fahrer, weil der leichtere PKW eine viel größere Geschwindigkeitsänderung erfährt (er wird sogar in die Gegenrichtung „mitgerissen"). Das erklärt das deutlich höhere Verletzungsrisiko in Kleinwagen bei Frontalunfällen mit schweren Fahrzeugen.
+</div>
+
+
+<p style="text-align:center; margin-top: 40px; padding: 20px; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border);">
+<strong>Viel Erfolg bei der Klassenarbeit!</strong><br>
+<span style="color: var(--text-muted); font-size: 14px;">Übungsaufgaben für die Klasse 10A der Deutschen Schule Bratislava — Klassenarbeit am 11.05.2026</span>
+</p>
+
+</section>
+
+</main>
+
+<script>
+(function(){
+  const hamburger    = document.getElementById('hamburger');
+  const sidebar      = document.getElementById('sidebar');
+  const overlay      = document.getElementById('overlay');
+  const sidebarNav   = document.getElementById('sidebar-nav');
+  const topbarTitle  = document.querySelector('.topbar-title');
+  const pages        = Array.from(document.querySelectorAll('.page'));
+  const mainEl       = document.querySelector('main');
+
+  // === Sidebar open/close (mobile) ===
+  function openSidebar()  { sidebar.classList.add('open');  overlay.classList.add('show'); }
+  function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+
+  hamburger.addEventListener('click', () => {
+    if (sidebar.classList.contains('open')) closeSidebar(); else openSidebar();
+  });
+  overlay.addEventListener('click', closeSidebar);
+
+  // === Build the sidebar dynamically from the .page sections ===
+  const groupDefs = [
+    { key: 'home',        title: null,                       pages: ['page-home']                  },
+    { key: 'grundwissen', title: 'Grundwissen Bewegung',     pages: pagesByGroup('grundwissen')    },
+    { key: 'newton',      title: 'Newton & Größen',          pages: pagesByGroup('newton')         },
+    { key: 'erhaltung',   title: 'Erhaltungssätze',          pages: pagesByGroup('erhaltung')      },
+    { key: 'loesungen',   title: 'Anhang',                   pages: pagesByGroup('loesungen')      }
+  ];
+
+  function pagesByGroup(g) {
+    return pages.filter(p => p.dataset.group === g).map(p => p.id);
+  }
+
+  buildSidebar();
+
+  function buildSidebar() {
+    groupDefs.forEach(group => {
+      // Home is rendered as a single special link (no submenu)
+      if (group.key === 'home') {
+        const homePage = document.getElementById('page-home');
+        if (!homePage) return;
+        const homeLink = document.createElement('a');
+        homeLink.href = '#page-home';
+        homeLink.className = 'sidebar-home';
+        homeLink.dataset.page = 'page-home';
+        homeLink.textContent = 'Übersicht';
+        homeLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigate('page-home');
+        });
+        sidebarNav.appendChild(homeLink);
+        return;
+      }
+
+      if (group.pages.length === 0) return;
+
+      const heading = document.createElement('h3');
+      heading.textContent = group.title;
+      sidebarNav.appendChild(heading);
+
+      group.pages.forEach(pageId => {
+        const groupEl = createGroupElement(pageId);
+        if (groupEl) sidebarNav.appendChild(groupEl);
+      });
+    });
+  }
+
+  function createGroupElement(pageId) {
+    const page = document.getElementById(pageId);
+    if (!page) return null;
+    const title = page.dataset.title || pageId;
+    const h2s = page.querySelectorAll('h2');
+
+    const groupEl = document.createElement('div');
+    groupEl.className = 'sidebar-group';
+    groupEl.dataset.pageId = pageId;
+
+    const toggle = document.createElement('button');
+    toggle.className = 'sidebar-group-toggle';
+    toggle.type = 'button';
+
+    // Falls keine h2-Abschnitte vorhanden sind, kein Submenu — direkter Link
+    if (h2s.length === 0) {
+      toggle.classList.add('no-submenu');
+      toggle.innerHTML = '<span class="label"></span>';
+      toggle.querySelector('.label').textContent = title;
+      groupEl.appendChild(toggle);
+      toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigate(pageId, pageId);
+      });
+      return groupEl;
+    }
+
+    toggle.innerHTML = '<span class="label"></span><span class="arrow">&#9654;</span>';
+    toggle.querySelector('.label').textContent = title;
+    groupEl.appendChild(toggle);
+
+    const submenu = document.createElement('div');
+    submenu.className = 'sidebar-submenu';
+
+    // First entry: jump to top of chapter
+    const topLink = document.createElement('a');
+    topLink.href = '#' + pageId;
+    topLink.className = 'open-chapter';
+    topLink.dataset.page = pageId;
+    topLink.dataset.scrollTo = pageId;
+    topLink.textContent = 'Kapitel öffnen';
+    topLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      navigate(pageId, pageId);
+    });
+    submenu.appendChild(topLink);
+
+    // Add an entry for each h2 in the page
+    h2s.forEach((h2, i) => {
+      const anchorId = pageId + '-sec' + (i + 1);
+      h2.id = anchorId;
+      const link = document.createElement('a');
+      link.href = '#' + anchorId;
+      link.dataset.page = pageId;
+      link.dataset.scrollTo = anchorId;
+      link.textContent = h2.textContent;
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigate(pageId, anchorId);
+      });
+      submenu.appendChild(link);
+    });
+
+    groupEl.appendChild(submenu);
+
+    // Toggle behavior: click on toggle expands/collapses, but does NOT navigate
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      const wasOpen = groupEl.classList.contains('open');
+      // Collapse all groups
+      sidebarNav.querySelectorAll('.sidebar-group').forEach(g => g.classList.remove('open'));
+      if (!wasOpen) groupEl.classList.add('open');
+    });
+
+    return groupEl;
+  }
+
+  // === Navigation: show one page, optionally scroll to anchor ===
+  function navigate(pageId, scrollAnchor) {
+    if (!document.getElementById(pageId)) pageId = 'page-home';
+
+    pages.forEach(p => p.classList.toggle('active', p.id === pageId));
+
+    // Update top bar title
+    const targetPage = document.getElementById(pageId);
+    topbarTitle.textContent = targetPage.dataset.title || 'Lernskript Mechanik';
+
+    // Update sidebar active states
+    sidebarNav.querySelectorAll('.active-page').forEach(el => el.classList.remove('active-page'));
+    sidebarNav.querySelectorAll('a.active-anchor').forEach(el => el.classList.remove('active-anchor'));
+
+    const homeLink = sidebarNav.querySelector('.sidebar-home');
+    if (homeLink && pageId === 'page-home') homeLink.classList.add('active-page');
+
+    const groupEl = sidebarNav.querySelector('.sidebar-group[data-page-id="' + pageId + '"]');
+    if (groupEl) {
+      sidebarNav.querySelectorAll('.sidebar-group').forEach(g => g.classList.remove('open'));
+      groupEl.classList.add('open');
+      groupEl.classList.add('active-page');
+
+      // Highlight the matching submenu link
+      if (scrollAnchor) {
+        const link = groupEl.querySelector('a[data-scroll-to="' + scrollAnchor + '"]');
+        if (link) link.classList.add('active-anchor');
+      }
+    }
+
+    // Update URL hash without firing hashchange
+    // (in some sandboxed contexts — e.g. about:srcdoc iframes — replaceState is blocked;
+    //  we ignore the error there, navigation still works in-memory)
+    const newHash = '#' + (scrollAnchor || pageId);
+    if (window.location.hash !== newHash) {
+      try { history.replaceState(null, '', newHash); } catch (e) { /* sandboxed: ignore */ }
+    }
+
+    // Scroll behavior
+    if (scrollAnchor && scrollAnchor !== pageId) {
+      const target = document.getElementById(scrollAnchor);
+      if (target) {
+        // Wait one frame so the page is visible before scrolling
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    // Close sidebar on mobile after navigation
+    if (window.innerWidth < 900) closeSidebar();
+  }
+
+  // === Resolve a hash (could be a page id or an h2 anchor) ===
+  function resolveHash(hash) {
+    hash = (hash || '').replace('#', '');
+    if (!hash) return { pageId: 'page-home', anchor: null };
+
+    const el = document.getElementById(hash);
+    if (!el) return { pageId: 'page-home', anchor: null };
+
+    if (el.classList.contains('page')) {
+      return { pageId: hash, anchor: null };
+    }
+    const parentPage = el.closest('.page');
+    if (parentPage) return { pageId: parentPage.id, anchor: hash };
+
+    return { pageId: 'page-home', anchor: null };
+  }
+
+  // === Handle browser navigation (back/forward, manual hash entry) ===
+  window.addEventListener('hashchange', () => {
+    const r = resolveHash(window.location.hash);
+    navigate(r.pageId, r.anchor || r.pageId);
+  });
+
+  // === Initial page load ===
+  const initial = resolveHash(window.location.hash);
+  navigate(initial.pageId, initial.anchor || initial.pageId);
+})();
+</script>
+
+</body>
+</html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
